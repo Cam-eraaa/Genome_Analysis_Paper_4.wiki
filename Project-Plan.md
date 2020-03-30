@@ -12,30 +12,30 @@ The main analyses included in this paper are:
 * Reads preprocessing: trimming + quality check (before and after)
 * Analysis of activity (expression level) of different bins
 
-| Analysis | Software | Running Time | Data in | Data out |
-| - | - | - | - | - |
-| Reads Quality Control | Fast QC | ≈ 15 min (UPPMAX) | fastq | HTML report (not changing any data) |
-| Reads preprocessing | Trimmomatic | | | |
-| Metagenome assembly | Megahit | ≈ 6 hours (2 cores) | fastq | fasta |
-| Assembly evaluation | Quast | ≈ 45 minutes (2 cores) | fasta | report-files |
-| Binning | Metabat | <30 min (2 cores) | fasta | fasta |
-| Binning evaluation | CheckM | ≈ 2 hours (2 cores) | fasta | report-files |
-| Functional annotation | Prokka | ~1 hours (2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
-| Basic phylogenetic placement to bins | PhyloPhlan | ~6 hours (2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
-| Mapping/Aligner | BWA | ~ 4-6 h (2 cores) | fasta/fastq | Alignment in SAM format. |
-| Analyses of activity | DESeq2 (R library) | Variable | Alignment file + genomics features file (SAM and GFF3) |
-
-Deadlines:
-| Day | Metagenomics |
-| - | - |
-| 30/03 | Project Plan |
-| 17/4 | Assembly |
-| 23/4 | Binning |
-| 29/4 | Bin quality assessment + annotation |
-| 5/5 | RNA Mapping |
-| 8/5 | Phylogeny |
+| Step | Analysis | Software | Running Time | Data in | Data out |
+| - | - | - | - | - | - |
+| 1 | Reads Quality Control | Fast QC | ≈ 15 min (UPPMAX) | fastq | HTML report (not changing any data) |
+| 2 | Reads preprocessing | Trimmomatic | | | |
+| 3 | Metagenome assembly | Megahit | ≈ 6 hours (2 cores) | fastq | fasta |
+| 4 | Assembly evaluation | Quast | ≈ 45 minutes (2 cores) | fasta | report-files |
+| 5 | Binning | Metabat | <30 min (2 cores) | fasta | fasta |
+| 6 | Binning evaluation | CheckM | ≈ 2 hours (2 cores) | fasta | report-files |
+| 7 | Functional annotation | Prokka | ~1 hours (2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
+| 8 | Basic phylogenetic placement to bins | PhyloPhlan | ~6 hours (2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
+| 9 | Mapping/Aligner | BWA | ~ 4-6 h (2 cores) | fasta/fastq | Alignment in SAM format. |
+| 10 | Analyses of activity | DESeq2 (R library) | Variable | Alignment file + genomics features file (SAM and GFF3) |
 ## Time frame of the project
+Deadlines:
+| Day | Metagenomics | Steps |
+| - | - | - |
+| 30/03 | Project Plan | |
+| 17/4 | Assembly | 1, 2, 3 |
+| 23/4 | Binning | 4, 5 |
+| 29/4 | Bin quality assessment + annotation | 6 |
+| 5/5 | RNA Mapping | |
+| 8/5 | Phylogeny | |
 
 ## Type of data
-
-## Data organization
+Here we will mainly be handling sequence data. In the article they say that "DNA and RNA were sequenced separately [...] with Illumina HiSeq 2000 chemistry to generate 100bp".
+## Data organisation
+(See project organisation)
