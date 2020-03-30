@@ -35,6 +35,15 @@ Deadlines:
 | 8/5 | Phylogeny | 9 |
 
 ## Type of data
-Here we will mainly be handling sequence data. In the article they say that "DNA and RNA were sequenced separately [...] with Illumina HiSeq 2000 chemistry to generate 100bp".
+Here we will mainly be handling sequence data. In the article they say that "DNA and RNA were sequenced separately [...] with Illumina HiSeq 2000 chemistry to generate 100bp". However due to the fact that the dataset is too big to run analyses in a realistic time, we are here working with a subset.
+
+Metagenomic binning recovered 20 genomes from seven uncultivated lineages:
+* MGII
+* SAR406
+* SAR202
+* Parcubacteria
+* Peregrinibacteria
+* PAUC34F
+* ACD39
 ## Data organisation
 (See project organisation)
