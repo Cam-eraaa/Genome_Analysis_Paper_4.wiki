@@ -35,9 +35,9 @@ Deadlines:
 | 8/5 | Phylogeny | 9 |
 
 ## Type of data
-Here we will mainly be handling sequence data. In the article they say that "DNA and RNA were sequenced separately [...] with Illumina HiSeq 2000 chemistry to generate 100bp". However due to the fact that the dataset is too big to run analyses in a realistic time, we are here working with a subset.
+Here we will mainly be handling sequence data. In the article they say that "DNA and RNA were sequenced separately [...] with Illumina HiSeq 2000 chemistry to generate 100bp". However due to the fact that the dataset is too big to run analyses in a realistic time, we are here working with a subset. We will therefore get slightly different results compared to the initial study, the running time will also be reduced thanks to this.
 
-Metagenomic binning recovered 20 genomes from seven uncultivated lineages:
+In the original study, metagenomic binning recovered 20 genomes from seven uncultivated lineages:
 * MGII
 * SAR406
 * SAR202
@@ -46,4 +46,28 @@ Metagenomic binning recovered 20 genomes from seven uncultivated lineages:
 * PAUC34F
 * ACD39
 ## Data organisation
-(See project organisation)
+Working with large sets of data requires good data organisation. Here we will store the metadata in a spreadsheet. Organising the working directory is also an important when working with large sets of data, it includes giving informative names, compressing the files (especially .fastq and .sam) and separating code and data. Here is the way we shall organise our working directory:
+```
+genome_analysis_paper_4
+├── analyses
+│   ├── 1_assembly
+│   │   ├── 1_1_reads_quality_control
+│   │   ├── 1_2_reads_preprocessing
+│   │   └── 1_3_metagenome_assembly
+│   ├── 2_binning
+│   │   ├── 2_1_assembly_evaluation
+│   │   └── 2_2_binning
+│   ├── 3_binning_assessment_annotation
+│   │   ├── 3_1_binning_evaluation
+│   │   └── 3_2_functional_annotation
+│   ├── 4_mapping
+│   └── 5_phylogeny
+├── code
+│   ├── code1.sh
+│   └── code2.sh
+└── data
+    ├── metadata
+    ├── raw_data
+    └── trimmed_data
+```
+The names given here are temporary and are susceptible to change as the project goes along. When change will be done, it'll be updated here.
