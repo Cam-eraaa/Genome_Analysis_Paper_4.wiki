@@ -15,13 +15,13 @@ The main analyses included in this paper are:
 | Analysis | Software | Running Time | Data in | Data out |
 | - | - | - | - | - |
 | Reads Quality Control | Fast QC | ≈ 15 min (UPPMAX) | fastq | HTML report (not changing any data) |
+| Reads preprocessing | Trimmomatic | | | |
 | Metagenome assembly | Megahit | ≈ 6 hours (2 cores) | fastq | fasta |
 | Assembly evaluation | Quast | ≈ 45 minutes (2 cores) | fasta | report-files |
 | Binning | Metabat | <30 min (2 cores) | fasta | fasta |
 | Binning evaluation | CheckM | ≈ 2 hours (2 cores) | fasta | report-files |
 | Functional annotation | Prokka | ~1 hours (2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
 | Basic phylogenetic placement to bins | PhyloPhlan | ~6 hours (2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
-| Reads preprocessing | Trimmomatic | | | |
 | Mapping/Aligner | BWA | ~ 4-6 h (2 cores) | fasta/fastq | Alignment in SAM format. |
 | Analyses of activity | DESeq2 (R library) | Variable | Alignment file + genomics features file (SAM and GFF3) |
 
