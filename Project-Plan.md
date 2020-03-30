@@ -1,1 +1,5 @@
-This is where I'll write the project plan
+# Aim of the project
+
+# Type of analyses to perform
+
+# Time frame of the project
