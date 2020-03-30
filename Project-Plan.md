@@ -4,10 +4,13 @@ The aim of this project is to reproduce the analyses from the a scientific artic
 The chosen article is called "Metabolic Roles of Uncultivaded Bacterioplankton Lineages in the Northern Gulf of Mexico 'Dead Zone'" published on September 12 2017. This article talks about one of the largest 'dead zone' (marine region with low dissolved oxygen concentrations) which is on the continental shelf of the northern Gulf of Mexico. The goal of this article is to determine the metabolic roles of cosmopolitan becterioplankton lineages that have eluded cultivation.
 ## Type of analyses to perform
 The main analyses included in this paper are:
-- Metagenomic assembly
-- Binning of assembly
-- Phylogenetic placement of bins
-- RNA expression analysis of assembled genomes
+* Metagenome assembly
+* Binning
+* Quality check of assembly and bins (Assembly evaluation)
+* Functional annotation
+* Basic phylogenetic placement of bins
+* Reads preprocessing: trimming + quality check (before and after)
+* Analysis of activity (expression level) of different bins
 ## Time frame of the project
 
 ## Type of data
