@@ -22,7 +22,8 @@ The main analyses included in this paper are:
 | 6 | Binning evaluation | CheckM | ~2 hours (2 cores) | fasta | report-files |
 | 7 | Functional annotation | Prokka | ~1 hours (2 cores) | fasta | Annotations in GFF3 format + other standards-compliant output files |
 | 8 | Mapping/Aligner | BWA | ~ 4-6 h (2 cores) | fasta/fastq | Alignment in SAM format. |
-| 9 | Basic phylogenetic placement to bins | PhyloPhlan | ~6 hours (2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
+| 9 | Read counting | HTSeq | | Aligned reads (SAM) + .gff file | Table |
+| 10 | Basic phylogenetic placement to bins | PhyloPhlan | ~6 hours (2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
 ## Time frame of the project
 Deadlines:
 | Day | Metagenomics | Steps |
@@ -31,8 +32,8 @@ Deadlines:
 | 17/4 | Assembly | 1, 2, 3 |
 | 23/4 | Binning | 4, 5 |
 | 29/4 | Bin quality assessment + annotation | 6, 7 |
-| 5/5 | RNA Mapping | 8 |
-| 8/5 | Phylogeny | 9 |
+| 5/5 | RNA Mapping | 8, 9 |
+| 8/5 | Phylogeny | 10 |
 
 ## Type of data
 Here we will mainly be handling sequence data. In the article they say that "DNA and RNA were sequenced separately [...] with Illumina HiSeq 2000 chemistry to generate 100bp". However due to the fact that the dataset is too big to run analyses in a realistic time, we are here working with a subset. We will therefore get slightly different results compared to the initial study, the running time will also be reduced thanks to this.
@@ -61,6 +62,8 @@ genome_analysis_paper_4
 │   │   ├── 3_1_binning_evaluation
 │   │   └── 3_2_functional_annotation
 │   ├── 4_mapping
+│   │   ├── 4_1_mapping
+│   │   └── 4_2_read_counting
 │   └── 5_phylogeny
 ├── code
 │   ├── code1.sh
