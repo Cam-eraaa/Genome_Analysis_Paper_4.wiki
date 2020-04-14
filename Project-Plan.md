@@ -14,8 +14,8 @@ The main analyses included in this paper are:
 
 | Step | Analysis | Software | Running Time | Data in | Data out |
 | :-: | :-: | :-: | :-: | :-: | :-: |
-| 1 | Reads Quality Control | Fast QC | ~15 min (UPPMAX) | fastq | HTML report (not changing any data) |
-| 2 | Reads preprocessing | Trimmomatic | | | |
+| 1 | Reads preprocessing | Trimmomatic | | | |
+| 2 | Reads Quality Control | Fast QC | ~15 min (UPPMAX) | fastq | HTML report (not changing any data) |
 | 3 | Metagenome assembly | Megahit | ~6 hours (2 cores) | fastq | fasta |
 | 4 | Assembly evaluation | MetaQuast | ~45 minutes (2 cores) | fasta | report-files |
 | 5 | Binning | Metabat | <30 min (2 cores) | fasta | fasta |
