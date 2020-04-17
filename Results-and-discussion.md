@@ -10,9 +10,15 @@
 
 **2. How can this affect your future analyses and results?**
 
-**3. How is the quality of your data after trimming?**
+Trimming the RNA here is reducing the number of reads, which is reducing the coverage, however the quality of the data is increasing and this is going to improve the quality of the mapping.
 
-**4. What do the LEADING, TRAILING and SLIDINGWINDOW options do?**
+**3. What do the LEADING, TRAILING and SLIDINGWINDOW options do?**
+
+>LEADING: Cut bases off the start of a read, if below a threshold quality
+
+>TRAILING: Cut bases off the end of a read, if below a threshold quality
+
+>SLIDINGWINDOW: Performs a sliding window trimming approach. It starts scanning at the 5‟ end and clips the read once the average quality within the window falls below a threshold.
 
 # Reads quality control
 Example of fastq files (Untrimmed RNA):
@@ -43,19 +49,32 @@ In order to identify paired reads, the identifier line will be modified accordin
 
 **3. How is the quality of your data?**
 
-DNA trimmed:
+_DNA trimmed_:
 
 ![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_base_sequence_quality_plot_DNA_trimmed.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc-status-check-heatmap_DNA_trimmed.png)
 
-RNA untrimmed:
+_RNA untrimmed_:
 
 ![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_base_sequence_quality_plot_RNA_untrimmed.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc-status-check-heatmap_RNA_untrimmed.png)
 
-RNA trimmed:
+_RNA trimmed_:
 
 ![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_base_sequence_quality_plot_RNA_trimmed.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc-status-check-heatmap_RNA_trimmed.png)
+
+_FastQC mean quality scores_: We can note here that the trimmed DNA has quite good quality of reads, however untrimmed RNA has several reads with poor quality (represented in red in the plot). This is why trimming the RNA had to be done (using Trimmomatic) in order to increase the quality of the reads. And it was successful, when looking at the plot for trimmed RNA, the remaining reads are of much better quality.
+
+_FastQC status check_: We can see here that there are several issues in the data, for example the trimmed DNA has poor per sequence GC content and the untrimmed RNA has also a lot of problems but they were seemingly solved when we trimmed the RNA.
 
 **4. What can generate the issues you observe in your data? Can they cause any problems during subsequent analyses?**
+
+_DNA trimmed per sequence GC content_:
+
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_sequence_gc_content_plot.png)
+
+This repartition of GC content is an issue because it doesn't follow a gaussian curve. Usually we could say that there is a risk that contamination occurred but here we have metadata so different organisms have different GC content.
 
 # Metagenome assembly
 **1. What information can you get from the plots and the reports given by the assembler (if you get any)?**
