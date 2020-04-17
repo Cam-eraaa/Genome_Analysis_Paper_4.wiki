@@ -77,20 +77,15 @@ _DNA trimmed per sequence GC content_:
 This repartition of GC content is an issue because it doesn't follow a gaussian curve. Usually we could say that there is a risk that contamination occurred but here we have metadata so different organisms have different GC content.
 
 # Metagenome assembly
-**1. What information can you get from the plots and the reports given by the assembler (if you get any)?**
 
-**2. What intermediate steps generate informative output about the assembly?**
+**1. What intermediate steps generate informative output about the assembly?**
 
-**3. How many contains do you expect? How many do you obtain?**
+**2. How many contigs do you expect? How many do you obtain?**
 
-**4. What is the difference between a ‘contig’ and a ‘unitig’?**
+**3. What is the difference between a ‘contig’ and a ‘unitig’?**
 
-**5. What is the difference between a ‘contig’ and a ‘scaffold’?**
+**4. What is the difference between a ‘contig’ and a ‘scaffold’?**
 
-**6. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?**
+**5. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?**
 
-**7. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**
-
-**8. How different do different assemblers perform for the same data?**
-
-**9. Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
+**6. Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
