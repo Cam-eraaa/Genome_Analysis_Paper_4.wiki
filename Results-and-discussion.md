@@ -83,6 +83,16 @@ This repartition of GC content is an issue because it doesn't follow a normal di
 
 **2. How many contigs do you expect? How many do you obtain?**
 
+The assembly performed in the article produced 28 080 contigs. In our assembly we obtained 319 942 contigs
+```
+$ grep -c ">" DNA_trimmed_SRR4342129/final.contigs.fa 
+159938
+```
+```
+grep -c ">" DNA_trimmed_SRR4342133/final.contigs.fa 
+160004
+```
+
 **3. What is the difference between a ‘contig’ and a ‘unitig’? What is the difference between a ‘contig’ and a ‘scaffold’?**
 
 According to Pacific Biosciences Hybrid Assembly Practical (https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf):
