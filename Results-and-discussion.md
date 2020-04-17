@@ -74,18 +74,25 @@ _DNA trimmed per sequence GC content_:
 
 ![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_sequence_gc_content_plot.png)
 
-This repartition of GC content is an issue because it doesn't follow a gaussian curve. Usually we could say that there is a risk that contamination occurred but here we have metadata so different organisms have different GC content.
+This repartition of GC content is an issue because it doesn't follow a normal distribution.( Usually we could say that there is a risk that contamination occurred but here we have metadata so different organisms have different GC content.
 
 # Metagenome assembly
 
 **1. What intermediate steps generate informative output about the assembly?**
 
+
 **2. How many contigs do you expect? How many do you obtain?**
 
-**3. What is the difference between a ‘contig’ and a ‘unitig’?**
+**3. What is the difference between a ‘contig’ and a ‘unitig’? What is the difference between a ‘contig’ and a ‘scaffold’?**
 
-**4. What is the difference between a ‘contig’ and a ‘scaffold’?**
+According to Pacific Biosciences Hybrid Assembly Practical (https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf):
 
-**5. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?**
+>Contig: A maximal set of reads in a layout which in aggregate cover a contiguous interval.
 
-**6. Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
+>Unitig: A uniquely assembleable subset of overlapping fragments. A unitig is an assembly of fragments for which there are no competing choices in terms of internal overlaps.
+
+>Scaffold: A maximal set of contigs in a layout that are connected together by mate-links.
+
+**4. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?**
+
+**5. Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
