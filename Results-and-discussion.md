@@ -45,7 +45,15 @@ In order to identify paired reads, the identifier line will be modified accordin
 
 DNA trimmed:
 
-![](images/fastqc_per_base_sequence_quality_plot_DNA_trimmed.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_base_sequence_quality_plot_DNA_trimmed.png)
+
+RNA untrimmed:
+
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_base_sequence_quality_plot_RNA_untrimmed.png)
+
+RNA trimmed:
+
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_base_sequence_quality_plot_RNA_trimmed.png)
 
 **4. What can generate the issues you observe in your data? Can they cause any problems during subsequent analyses?**
 
