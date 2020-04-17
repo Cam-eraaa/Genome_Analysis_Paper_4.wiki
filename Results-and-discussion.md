@@ -44,6 +44,7 @@ In order to identify paired reads, the identifier line will be modified accordin
 **3. How is the quality of your data?**
 
 DNA trimmed:
+
 [[images/fastqc_per_base_sequence_quality_plot_DNA_trimmed.png]]
 
 **4. What can generate the issues you observe in your data? Can they cause any problems during subsequent analyses?**
