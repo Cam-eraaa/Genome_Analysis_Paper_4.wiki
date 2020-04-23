@@ -3,10 +3,10 @@
 | | SRR4342137 | SRR4342139 |
 | - | -: | -: |
 | Input Read Pairs | 1 304 686 | 1 213 040 |
-| Both Surviving | 440 502 | 374 802 |
-| Forward Only Surviving | 239 127 | 207 112 |
-| Reverse Only Surviving | 51 367 | 37 121 |
-| Dropped | 573690 | 594 005 |
+| Both Surviving | 834 308 | 700 394 |
+| Forward Only Surviving | 226067 | 192 292 |
+| Reverse Only Surviving | 6 193 | 4 582 |
+| Dropped | 238 118 | 315 772 |
 
 **2. How can this affect your future analyses and results?**
 
@@ -61,8 +61,8 @@ _RNA untrimmed_:
 
 _RNA trimmed_:
 
-![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_base_sequence_quality_plot_RNA_trimmed.png)
-![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc-status-check-heatmap_RNA_trimmed.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_base_sequence_quality_plot_RNA_trimmed_2.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc-status-check-heatmap_RNA_trimmed_2.png)
 
 _FastQC mean quality scores_: We can note here that the trimmed DNA has quite good quality of reads, however untrimmed RNA has several reads with poor quality (represented in red in the plot). This is why trimming the RNA had to be done (using Trimmomatic) in order to increase the quality of the reads. And it was successful, when looking at the plot for trimmed RNA, the remaining reads are of much better quality.
 
