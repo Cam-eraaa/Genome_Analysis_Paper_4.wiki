@@ -163,3 +163,32 @@ According to Pacific Biosciences Hybrid Assembly Practical (https://www.nbic.nl/
 # Binning
 
 # Binning evaluation
+| Bin Id | Marker lineage | Completeness | Contamination | Strain heterogeneity |
+| - | - | - | - | - |
+| bin_25 | root (UID1) | 100.00 | 776.64 | 4.44 |        
+| bin_10 | root (UID1) | 100.00 | 198.44 | 46.22 |        
+| bin_11 | k__Bacteria (UID2565) | 97.63 | 1.15 | 0.00 |        
+| bin_5 | c__Gammaproteobacteria (UID4274) | 95.78 | 1.05 | 0.00 |        
+| bin_17 | k__Bacteria (UID1453) | 94.36 | 3.56 | 30.00 |        
+| bin_9 | k__Bacteria (UID2565) | 83.05 | 21.99 | 88.46 |        
+| bin_4 | k__Bacteria (UID2495) | 82.42 | 0.00 | 0.00 |        
+| bin_12 | k__Archaea (UID2) | 81.96 | 84.96 | 33.96 |        
+| bin_14 | k__Bacteria (UID2495) | 80.67 | 1.40 | 75.00 |        
+| bin_20 | k__Bacteria (UID3187) | 80.67 | 2.56 | 0.00 |        
+| bin_3 | k__Bacteria (UID3187) | 76.80 | 45.21 | 11.90 |        
+| bin_24 | k__Bacteria (UID2495) | 76.53 | 0.00 | 0.00 |        
+| bin_13 | k__Bacteria (UID1453) | 76.49 | 16.32 | 50.00 |        
+| bin_27 | k__Archaea (UID2) | 74.45 | 47.21 | 52.44 |        
+| bin_23 | o__Actinomycetales (UID1663) | 72.23 | 0.86 | 100.00 |       
+| bin_1 | p__Euryarchaeota (UID3) | 71.60 | 1.60 | 50.00 |        
+| bin_2 | p__Actinobacteria (UID1454) | 62.20 | 0.63 | 66.67 |        
+| bin_16 | f__Rhodobacteraceae (UID3340) | 56.94 | 1.16 | 66.67 |        
+| bin_26 | k__Bacteria (UID1453) | 55.75 | 1.38 | 0.00 |        
+| bin_22 | c__Gammaproteobacteria (UID4267) | 52.44 | 0.53 | 100.00 |       
+| bin_19 | k__Bacteria (UID3187) | 49.18 | 0.84 | 100.00 |       
+| bin_15 | k__Bacteria (UID203) | 47.15 | 13.17 | 10.53 |        
+| bin_7 | p__Cyanobacteria (UID2143) | 28.03 | 0.03 | 0.00 |        
+| bin_21 | k__Bacteria (UID203) | 20.06 | 0.00 | 0.00 |        
+| bin_8 | k__Archaea (UID2) | 14.02 | 0.00 | 0.00 |        
+| bin_18 | k__Bacteria (UID2565) | 12.88 | 0.00 | 0.00 |        
+| bin_6 | root (UID1) | 0.00 | 0.00 | 0.00 |   
