@@ -106,3 +106,60 @@ According to Pacific Biosciences Hybrid Assembly Practical (https://www.nbic.nl/
 **4. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?**
 
 **5. Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
+
+# Assembly evaluation
+| Genome statistics | final.contigs |
+| - | - |
+| Genome fraction (%) | 0.056 |
+| Duplication ratio | 1.705 |
+| Largest alignment  | 4113 |
+| Total aligned length  | 37883 |
+| **Statistics without reference** | |
+| # contigs  | 178922 |
+| # contigs (>= 0 bp) | 334965 |
+| # contigs (>= 1000 bp) | 58160 |
+| # contigs (>= 5000 bp) | 3685 |
+| # contigs (>= 10000 bp) | 1049 |
+| # contigs (>= 25000 bp) | 195 |
+| # contigs (>= 50000 bp) | 54 |
+| Largest contig | 256554 |
+| Total length | 217954442 |
+| Total length (>= 0 bp) | 278179987 |
+| Total length (>= 1000 bp) | 135797101 |
+| Total length (>= 5000 bp) | 39062069 |
+| Total length (>= 10000 bp) | 21336537 |
+| Total length (>= 25000 bp) | 9204742 |
+| Total length (>= 50000 bp) | 4393864 |
+| N50 | 1360 |
+| N75 | 768 |
+| L50 | 34954 |
+| L75 | 89983 |
+
+| Reference | # contigs | GC % |
+| - | - | - |
+| Luminiphilus_syltensis_NOR5-1B | 37 | 56.74 |
+| Lutimaribacter_pacificus | 21 | 65.23 |
+| Ilumatobacter_fluminis | 17 | 68.59 |
+| Roseobacter_sp._SK209-2-6 | 17 | 57.02 |
+| gamma_proteobacterium_SCGC_AB-629-P17 | 17 | 38.87 |
+| Leisingera_methylohalidivorans_DSM_14336 | 16 | 62.33 |
+| Ilumatobacter_nonamiensis_YM16-303 | 14 | 66.99 |
+| Thioalkalivibrio_sulfidiphilus_HL-EbGr7 | 12 | 65.06 |
+| Oceanicola_granulosus_HTCC2516 | 10 | 70.41 |
+| Psychroserpens_sp._PAMC_27130 | 10 | 32.71 |
+| Flavobacterium_subsaxonicum_WB_4.1-42___DSM_21790 | 8 | 41.62 |
+| Spongiibacter_tropicus_DSM_19543 | 8 | 57.28 |
+| Coraliomargarita_akajimensis_DSM_45221 | 7 | 53.6 |
+| Psychrobacter_sp._PRwf-1 | 7 | 44.84 |
+| Vibrio_proteolyticus_NBRC_13287 | 7 | 50.01 |
+| Planctomyces_maris_DSM_8797 | 5 | 50.45 |
+| Shewanella_amazonensis_SB2B | 5 | 53.59 |
+| Aminobacter_sp._J41 | 4 | 63.34 |
+| Syntrophus_aciditrophicus | 2 | 51.46 |
+| Photobacterium_halotolerans | 2 | 50.91 |
+| Oceanibaculum_pacificum | 1 | 65.69 |
+| not_aligned | 178718 | |
+
+# Binning
+
+# Binning evaluation
