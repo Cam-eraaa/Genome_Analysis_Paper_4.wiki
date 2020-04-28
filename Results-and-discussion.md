@@ -4,7 +4,7 @@
 | - | -: | -: |
 | Input Read Pairs | 1 304 686 | 1 213 040 |
 | Both Surviving | 834 308 | 700 394 |
-| Forward Only Surviving | 226067 | 192 292 |
+| Forward Only Surviving | 226 067 | 192 292 |
 | Reverse Only Surviving | 6 193 | 4 582 |
 | Dropped | 238 118 | 315 772 |
 
