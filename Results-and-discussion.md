@@ -217,6 +217,36 @@ According to Pacific Biosciences Hybrid Assembly Practical (https://www.nbic.nl/
 
 # Functional annotation
 
+| Bin    | Kingdom  | Contigs | Bases      | CDS    | tmRNA | tRNA | rRNA | Repeat region | Hypothetical proteins |
+| ------ | -------- | ------- | ---------- | ------ | ----- | ---- | ---- | ------------- | --------------------- |
+| Bin 1  | Archaea  | 67      | 1 390 802  | 1 186  | 0     | 40   | 1    | 0             | 634                   |
+| Bin 2  | Bacteria | 259     | 1 151 514  | 1 281  | 0     | 34   | 0    | 0             | 574                   |
+| Bin 3  | Bacteria | 532     | 2 388 850  | 2 275  | 2     | 30   | 1    | 0             | 901                   |
+| Bin 4  | Bacteria | 42      | 1 677 445  | 1 515  | 1     | 36   | 1    | 0             | 585                   |
+| Bin 5  | Bacteria | 55      | 2 467 564  | 2 416  | 1     | 36   | 0    | 1             | 815                   |
+| Bin 6  | Bacteria | 83      | 256 895    | 227    | 0     | 1    | 0    | 0             | 143                   |
+| Bin 7  | Bacteria | 142     | 554 606    | 690    | 0     | 11   | 0    | 0             | 346                   |
+| Bin 8  | Archaea  | 112     | 403 782    | 377    | 0     | 12   | 0    | 0             | 243                   |
+| Bin 9  | Bacteria | 827     | 4 004 155  | 3 575  | 1     | 53   | 1    | 0             | 2 010                 |
+| Bin 10 | Bacteria | 1 232   | 6 719 941  | 6 770  | 1     | 88   | 1    | 0             | 2 412                 |
+| Bin 11 | Bacteria | 248     | 3 735 587  | 2 907  | 1     | 52   | 2    | 0             | 1 337                 |
+| Bin 12 | Archaea  | 526     | 2 575 051  | 3 080  | 0     | 39   | 0    | 0             | 1 743                 |
+| Bin 13 | Bacteria | 424     | 2 324 282  | 2 374  | 0     | 32   | 0    | 0             | 1 044                 |
+| Bin 14 | Bacteria | 258     | 1 599 620  | 1 486  | 0     | 37   | 1    | 0             | 622                   |
+| Bin 15 | Bacteria | 312     | 1 257 634  | 1 319  | 0     | 22   | 1    | 0             | 601                   |
+| Bin 16 | Bacteria | 378     | 1 631 292  | 1 545  | 1     | 9    | 0    | 0             | 463                   |
+| Bin 17 | Bacteria | 224     | 1 781 722  | 1 716  | 1     | 31   | 6    | 0             | 514                   |
+| Bin 18 | Bacteria | 263     | 922 515    | 755    | 0     | 8    | 0    | 0             | 441                   |
+| Bin 19 | Bacteria | 392     | 1 458 852  | 1 411  | 0     | 11   | 0    | 0             | 637                   |
+| Bin 20 | Bacteria | 291     | 2 644 130  | 2 416  | 1     | 32   | 0    | 2             | 951                   |
+| Bin 21 | Bacteria | 63      | 726 218    | 704    | 0     | 12   | 0    | 0             | 261                   |
+| Bin 22 | Bacteria | 338     | 1 582 332  | 1 545  | 0     | 8    | 0    | 0             | 646                   |
+| Bin 23 | Bacteria | 327     | 2 065 543  | 1 990  | 0     | 39   | 1    | 0             | 885                   |
+| Bin 24 | Bacteria | 339     | 2 028 291  | 1 821  | 0     | 29   | 0    | 0             | 832                   |
+| Bin 25 | Bacteria | 3 017   | 13 968 701 | 14 164 | 11    | 267  | 4    | 1             | 5 440                 |
+| Bin 26 | Bacteria | 311     | 1 425 117  | 1 384  | 1     | 25   | 0    | 0             | 455                   |
+| Bin 27 | Archaea  | 445     | 1 857 991  | 1 607  | 0     | 37   | 0    | 1             | 910                   |
+
 **1. What types of features are detected by the software? Which ones are more reliable a priori?**
 
 **2. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
