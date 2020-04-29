@@ -74,7 +74,7 @@ _DNA trimmed per sequence GC content_:
 
 ![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/fastqc_per_sequence_gc_content_plot.png)
 
-This repartition of GC content is an issue because it doesn't follow a normal distribution.( Usually we could say that there is a risk that contamination occurred but here we have metadata so different organisms have different GC content.
+This repartition of GC content is an issue because it doesn't follow a normal distribution. Usually we could say that there is a risk that contamination occurred but here we have metadata so different organisms have different GC content.
 
 # Metagenome assembly
 
@@ -101,7 +101,16 @@ According to Pacific Biosciences Hybrid Assembly Practical (https://www.nbic.nl/
 
 **4. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?**
 
+k-mers are all the sub-chains of k length contained in a character chain. The benefit of small k-mers is that it increases the chances of all the k-mers to overlap (better for the Brujin graph), however it also a problem because if they are too small, the Brujin graph will have too many complicated paths. On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs. Knowing that in the paper they chose a minimum size of k-mer of 65 and a maximum size of k-mer of 105, I chose the same for my assembly.
+
 **5. Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
+
+In order to find out wether there are any other letter apart from AGTC, we run the grep command by excluding every identifier line (with -v ">") and then count any line that is not entirely made of AGTC letters. The result indicates that there are no other letter apart from AGTC in the assembly
+
+```
+cat final.contigs.fa | grep -v ">" | grep -c "[^AGTC]"
+0
+```
 
 # Assembly evaluation
 | Genome statistics | final.contigs |
@@ -156,7 +165,14 @@ According to Pacific Biosciences Hybrid Assembly Practical (https://www.nbic.nl/
 | Oceanibaculum_pacificum | 1 | 65.69 |
 | not_aligned | 178718 | |
 
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/2_2_assembly_evaluation/summary/PDF/Largest_Alignment.png)
+
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/2_2_assembly_evaluation/summary/PDF/Largest_Contig.png)
+
 **1. What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**
+
+N50 is a statistic that means that 50% of the assembly is contained in contigs or scaffolds equal to or larger than this value
+N75 and N90 are the same as N50 except the percentage of the statistic is respectively 75% and 90%. It helps evaluate the quality of the assembly because since we want a small number of contigs, the bigger N50 is, the better the quality of the assembly.
 
 **2. How does your assembly compare with the reference assembly? What can have caused the differences?**
 
