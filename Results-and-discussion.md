@@ -270,3 +270,20 @@ N75 and N90 are the same as N50 except the percentage of the statistic is respec
 **5. How can you evaluate the quality of the obtained functional annotation?**
 
 **6. How comparable are the results obtained from two different structural annotation softwares?**
+
+# Mapping + Post mapping analyses
+
+**1. What percentage of your reads map back to your contigs? Why do you think that is?**
+
+**2. What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
+
+**3. What percentage of reads map to genes?**
+
+**4. How many reads do not map to genes? What does that mean? How does that
+relate to the type of sequencing data you are mapping?**
+
+**5. What do you interpret from your read coverage differences across the genome?**
+
+**6. Do you see big differences between replicates?**
+
+**7. What is the structure of a SAM file, and how does it relate to a BAM file?**
