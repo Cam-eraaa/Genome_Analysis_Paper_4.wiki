@@ -275,6 +275,36 @@ N75 and N90 are the same as N50 except the percentage of the statistic is respec
 
 **1. What percentage of your reads map back to your contigs? Why do you think that is?**
 
+| Bin    | SRR4342137 (Oxic) | % mapped | SRR4342139 (Hypoxic) | % mapped |
+| ------ | ----------------- | -------- | -------------------- | -------- |
+| Bin 1  | 6 534             | 0.39 %   | 6 385                | 0.46 %   |
+| Bin 2  | 9 262             | 0.56 %   | 1 732                | 0.12 %   |
+| Bin 3  | 5 015             | 0.30 %   | 9 573                | 0.68 %   |
+| Bin 4  | 10 574            | 0.63 %   | 7 917                | 0.57 %   |
+| Bin 5  | 10 937            | 0.66 %   | 6 433                | 0.46 %   |
+| Bin 6  | 1 565             | 0.09 %   | 95                   | 0.01 %   |
+| Bin 7  | 3 217             | 0.19 %   | 750                  | 0.05 %   |
+| Bin 8  | 10                | 0.00 %   | 55                   | 0.00 %   |
+| Bin 9  | 6 004             | 0.36 %   | 3 106                | 0.22 %   |
+| Bin 10 | 22 376            | 1.34 %   | 16 110               | 1.15 %   |
+| Bin 11 | 18 307            | 1.10 %   | 3 226                | 0.23 %   |
+| Bin 12 | 105 444           | 6.32 %   | 137 624              | 9.28 %   |
+| Bin 13 | 1 273             | 0.08 %   | 1 111                | 0.08 %   |
+| Bin 14 | 12 665            | 0.76 %   | 8 692                | 0.62 %   |
+| Bin 15 | 10 877            | 0.65 %   | 2 218                | 0.16 %   |
+| Bin 16 | 4 641             | 0.28 %   | 2 566                | 0.18 %   |
+| Bin 17 | 57 444            | 3.44 %   | 158 855              | 1.13 %   |
+| Bin 18 | 1 635             | 0.10 %   | 673                  | 0.05 %   |
+| Bin 19 | 8 146             | 0.49 %   | 8 644                | 0.62 %   |
+| Bin 20 | 5 182             | 0.31 %   | 14 258               | 1.02 %   |
+| Bin 21 | 1 165             | 0.07 %   | 954                  | 0.07 %   |
+| Bin 22 | 792               | 0.05 %   | 837                  | 0.06 %   |
+| Bin 23 | 17 395            | 1.04 %   | 5 652                | 0.37 %   |
+| Bin 24 | 662               | 0.04 %   | 2 958                | 0.21 %   |
+| Bin 25 | 250 951           | 15.04 %  | 169 753              | 12.12 %  |
+| Bin 26 | 2 298             | 0.14 %   | 646                  | 0.05 %   |
+| Bin 27 | 7 922             | 0.47 %   | 5 064                | 0.36 %   |
+
 **2. What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
 **3. What percentage of reads map to genes?**
@@ -287,3 +317,13 @@ relate to the type of sequencing data you are mapping?**
 **6. Do you see big differences between replicates?**
 
 **7. What is the structure of a SAM file, and how does it relate to a BAM file?**
+
+# Read counting
+
+**1. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
+
+**2. In the metagenomics project, ​the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
+
+# Phylogenetic placement
+
+**How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?**
