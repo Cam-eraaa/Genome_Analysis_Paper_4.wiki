@@ -182,15 +182,36 @@ N75 and N90 are the same as N50 except the percentage of the statistic is respec
 
 # Binning
 
-| Bin   | # contigs |
-| ----- | --------- |
-| Bin 1 |
-| Bin 1 |
-| Bin 1 |
-| Bin 1 |
-| Bin 1 |
-| Bin 1 |
-| Bin 1 |
+| Bin | # contigs |
+| - | - |
+| Bin 1 | 67 |
+| Bin 2 | 259 |
+| Bin 3 | 532 |
+| Bin 4 | 42 |
+| Bin 5 | 55 |
+| Bin 6 | 83 |
+| Bin 7 | 142 |
+| Bin 8 | 112 |
+| Bin 9 | 827 |
+| Bin 10 | 1 232 |
+| Bin 11 | 248 |
+| Bin 12 | 526 |
+| Bin 13 | 424 |
+| Bin 14 | 258 |
+| Bin 15 | 312 |
+| Bin 16 | 378 |
+| Bin 17 | 224 |
+| Bin 18 | 263 |
+| Bin 19 | 392 |
+| Bin 20 | 291 |
+| Bin 21 | 63 |
+| Bin 22 | 338 |
+| Bin 23 | 327 |
+| Bin 24 | 339 |
+| Bin 25 | 3 017 |
+| Bin 26 | 311 |
+| Bin 27 | 445 |
+| **Total** |  |
 
 **1. Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
 
