@@ -117,28 +117,28 @@ cat final.contigs.fa | grep -v ">" | grep -c "[^AGTC]"
 | - | - |
 | Genome fraction (%) | 0.056 |
 | Duplication ratio | 1.705 |
-| Largest alignment  | 4113 |
-| Total aligned length  | 37883 |
+| Largest alignment  | 4 113 |
+| Total aligned length  | 37 883 |
 | **Statistics without reference** | |
-| # contigs  | 178922 |
-| # contigs (>= 0 bp) | 334965 |
-| # contigs (>= 1000 bp) | 58160 |
-| # contigs (>= 5000 bp) | 3685 |
-| # contigs (>= 10000 bp) | 1049 |
+| # contigs  | 178 922 |
+| # contigs (>= 0 bp) | 334 965 |
+| # contigs (>= 1000 bp) | 58 160 |
+| # contigs (>= 5000 bp) | 3 685 |
+| # contigs (>= 10000 bp) | 1 049 |
 | # contigs (>= 25000 bp) | 195 |
 | # contigs (>= 50000 bp) | 54 |
 | Largest contig | 256554 |
 | Total length | 217954442 |
-| Total length (>= 0 bp) | 278179987 |
-| Total length (>= 1000 bp) | 135797101 |
-| Total length (>= 5000 bp) | 39062069 |
-| Total length (>= 10000 bp) | 21336537 |
-| Total length (>= 25000 bp) | 9204742 |
-| Total length (>= 50000 bp) | 4393864 |
-| N50 | 1360 |
+| Total length (>= 0 bp) | 278 179 987 |
+| Total length (>= 1000 bp) | 135 797 101 |
+| Total length (>= 5000 bp) | 39 062 069 |
+| Total length (>= 10000 bp) | 21 336 537 |
+| Total length (>= 25000 bp) | 9 204 742 |
+| Total length (>= 50000 bp) | 4 393 864 |
+| N50 | 1 360 |
 | N75 | 768 |
-| L50 | 34954 |
-| L75 | 89983 |
+| L50 | 34 954 |
+| L75 | 89 983 |
 
 | Reference | # contigs | GC % |
 | - | - | - |
@@ -178,7 +178,9 @@ N75 and N90 are the same as N50 except the percentage of the statistic is respec
 
 **3. Why do you think your assembly is better/worse than the public one?**
 
-**4. When running metaQuast for a metagenome, it may happen that very few contigsmap back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?**
+**4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?**
+
+In our case here it is expected to have very few contigs mapping back to the reference genomes because we are using uncultivated data, which leads us into thinking that all the genomes present in our assembly are not necessarily into public databases yet. It doesn't necessarily mean our assembly is bad, but it seems biased because the majority of the reads are not identifiable.
 
 # Binning
 
@@ -211,13 +213,13 @@ N75 and N90 are the same as N50 except the percentage of the statistic is respec
 | Bin 25 | 3 017 |
 | Bin 26 | 311 |
 | Bin 27 | 445 |
-| **Total** |  |
+| **Total** | 11 507 |
 
 **1. Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
 
-**2. Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.**
+**2. Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?**
 
-**3. Do the numbers add up? Is this expected? What does it mean?**
+There are 178 922 contigs in the metagenome assembly and there are a total of 11 507 contigs in our bins. At first sight, the numbers don't add up. This is due to the procedures of dataset construction in Metabat where the minimum contig size is 2 500 bp with 31 overlapped bases.
 
 # Binning evaluation
 | Bin Id | Marker lineage | Completeness | Contamination | Strain heterogeneity |
