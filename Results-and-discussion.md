@@ -83,7 +83,7 @@ This repartition of GC content is an issue because it doesn't follow a normal di
 
 **2. How many contigs do you expect? How many do you obtain?**
 
-The assembly performed in the article produced 28 080 contigs. In our assembly we obtained 334 965 contigs
+The assembly performed in the article produced 28 080 contigs that are larger than 3kbp. In our assembly we obtained 334 965 contigs
 ```
 $ grep -c ">" /home/camil/private/Genome_Analysis_Paper_4/analyses/1_assembly/1_2_metagenome_assembly/final.contigs.fa 
 334965
