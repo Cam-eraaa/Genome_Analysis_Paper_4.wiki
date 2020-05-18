@@ -362,3 +362,33 @@ relate to the type of sequencing data you are mapping?**
 ![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/phylogenetic_tree.png)
 
 **How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?**
+
+| Bin | Closest taxonomic ID |
+| - | - |
+| Bin 1 |  |
+| Bin 2 | t646311917 |
+| Bin 3 |  |
+| Bin 4 |  |
+| Bin 5 |  |
+| Bin 6 |  |
+| Bin 7 | t640427148 |
+| Bin 8 |  |
+| Bin 9 |  |
+| Bin 10 |  |
+| Bin 11 |  |
+| Bin 12 | t641228499 |
+| Bin 13 |  |
+| Bin 14 |  |
+| Bin 15 |  |
+| Bin 16 | t647533202 |
+| Bin 17 |  |
+| Bin 18 |  |
+| Bin 19 |  |
+| Bin 20 |  |
+| Bin 21 |  |
+| Bin 22 |  |
+| Bin 23 |  |
+| Bin 24 |  |
+| Bin 25 |  |
+| Bin 26 |  |
+| Bin 27 |  |
