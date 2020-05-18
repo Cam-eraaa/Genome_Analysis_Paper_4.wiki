@@ -359,4 +359,6 @@ relate to the type of sequencing data you are mapping?**
 
 # Phylogenetic placement
 
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/phylogenetic_tree.png)
+
 **How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?**
