@@ -363,32 +363,35 @@ relate to the type of sequencing data you are mapping?**
 
 **How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?**
 
-| Bin | Closest taxonomic ID |
+| Bin | Closest taxonomic ID | Name/Domain |
 | - | - |
-| Bin 1 |  |
-| Bin 2 | t646311917 |
-| Bin 3 |  |
-| Bin 4 |  |
+| Bin 11 |  |
 | Bin 5 |  |
+| Bin 17 |  |
+| Bin 9 |  |
+| Bin 4 |  |
+| Bin 12 | t641228499 | Nitrosopumilus maritimus SCM1 |
+| Bin 14 |  |
+| Bin 20 |  |
+| Bin 3 |  |
+| Bin 24 |  |
+| Bin 13 |  |
+| Bin 27 |  |
+| Bin 23 |  |
+| Bin 1 |  |
+
+Where to find the species behind the taxonomic ID: https://img.jgi.doe.gov/cgi-bin/w/main.cgi
+
+| Bin 2 | t646311917 |
 | Bin 6 |  |
 | Bin 7 | t640427148 |
 | Bin 8 |  |
-| Bin 9 |  |
 | Bin 10 |  |
-| Bin 11 |  |
-| Bin 12 | t641228499 |
-| Bin 13 |  |
-| Bin 14 |  |
 | Bin 15 |  |
 | Bin 16 | t647533202 |
-| Bin 17 |  |
 | Bin 18 |  |
 | Bin 19 |  |
-| Bin 20 |  |
 | Bin 21 |  |
 | Bin 22 |  |
-| Bin 23 |  |
-| Bin 24 |  |
 | Bin 25 |  |
 | Bin 26 |  |
-| Bin 27 |  |
