@@ -363,24 +363,22 @@ relate to the type of sequencing data you are mapping?**
 
 **How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?**
 
-| Bin | Closest taxonomic ID | Name/Domain |
-| - | - |
-| Bin 11 |  |
-| Bin 5 |  |
-| Bin 17 |  |
-| Bin 9 |  |
-| Bin 4 |  |
-| Bin 12 | t641228499 |
-| Bin 14 |  |
-| Bin 20 |  |
-| Bin 3 |  |
-| Bin 24 |  |
-| Bin 13 |  |
-| Bin 27 |  |
-| Bin 23 |  |
-| Bin 1 |  |
-
-Bin 12: close to Nitrosopumilus maritimus SCM1
+| Bin | Closest group/species | Predicted by CheckM |
+| - | - | - |
+| Bin 11 | Planctomycetia | k_Bacteria |
+| Bin 5 | Gammaproteobacteria | c_Gammaproteobacteria |
+| Bin 17 | Acidimicrobium ferrooxidans | k_Bacteria |
+| Bin 9 | Planctomycetia | k_Bacteria |
+| Bin 4 | Bacteroidetes/Chlorobi group | k_Bacteria |
+| Bin 12 | Nitrosopumilus maritimus SCM1 | k_Archaea |
+| Bin 14 | Bacteroidetes/Chlorobi group | k_Bacteria |
+| Bin 20 | Bacteria | k_Bacteria |
+| Bin 3 | Bacteria | k_Bacteria |
+| Bin 24 | Bacteroidetes/Chlorobi group | k_Bacteria |
+| Bin 13 | Acidimicrobium ferrooxidans | k_Bacteria |
+| Bin 27 | Euryarchaeota | k_Archaea |
+| Bin 23 | Actinobacteria | o_Actinomycetales |
+| Bin 1 | Euryarchaeota | p_Euryarcheota |
 
 Where to find the species behind the taxonomic ID: https://img.jgi.doe.gov/cgi-bin/w/main.cgi
 
@@ -395,7 +393,7 @@ Where to find the species behind the taxonomic ID: https://img.jgi.doe.gov/cgi-b
 | Bin 19 |  |
 | Bin 21 |  |
 | Bin 22 |  |
-| Bin 25 |  |
+| Bin 25 | Bacteroidete |
 | Bin 26 |  |
 
 
@@ -405,3 +403,14 @@ Bin 12: Closest to Nitrosopumilus maritimus SCM1 (t641228499)
 
 Bin 5: This bin seems to be a Gammaproteobacteria closest to Chromatiales and some unclassified Gammaproteobacteria, but is not as close to Methylococcales or Thiotrichales for example
 
+Bin 17, 26, 13, 21: Closest to Acidimicrobium ferrooxidans ICP (t644736322)
+
+Bin 4, 14, 24: Those bins seem to be close to the Bacteroidetes/Chlorobi group and the Candidatus Cloacimonetes
+
+Bin 25: This bin seems to be a Bacteroidete and closer to Cytophagia or Flavobacteria (for example) compared to Bacteroidetes Order II. Incertae sedis
+
+Bin 3, 20, 19, 6: Those bins seem to be coming from a phylum that is not yet existing in the NCBI database, according to our phylogenetic tree, they are closer to phylums like Proteobacteria, Chrysiogenetes or Deferribacteres
+
+Bin 27, 1, 8: Those bins seem to be Archaea and probably more precisely Euryarchaeota
+
+Bin 15, 23: Those bins seem to be Actinobacteria, they seem to differ to Propionibacteriales but are closer to other groups like Acidothermales or Glycomycetales
