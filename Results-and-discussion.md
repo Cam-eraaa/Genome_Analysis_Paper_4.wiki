@@ -370,7 +370,7 @@ relate to the type of sequencing data you are mapping?**
 | Bin 17 |  |
 | Bin 9 |  |
 | Bin 4 |  |
-| Bin 12 | t641228499 | Nitrosopumilus maritimus SCM1 |
+| Bin 12 | t641228499 |
 | Bin 14 |  |
 | Bin 20 |  |
 | Bin 3 |  |
@@ -379,6 +379,8 @@ relate to the type of sequencing data you are mapping?**
 | Bin 27 |  |
 | Bin 23 |  |
 | Bin 1 |  |
+
+Bin 12: close to Nitrosopumilus maritimus SCM1
 
 Where to find the species behind the taxonomic ID: https://img.jgi.doe.gov/cgi-bin/w/main.cgi
 
@@ -395,3 +397,7 @@ Where to find the species behind the taxonomic ID: https://img.jgi.doe.gov/cgi-b
 | Bin 22 |  |
 | Bin 25 |  |
 | Bin 26 |  |
+
+
+Bin 11, 18, 9: Those 3 bins are closest to Pirellulales (Bacteria, PVC group, Planctomycetes, Planctomycetia)
+Bin 12: Closest to Nitrosopumilus maritimus SCM1 (t641228499)
