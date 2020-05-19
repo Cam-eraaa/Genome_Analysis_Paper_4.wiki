@@ -400,4 +400,8 @@ Where to find the species behind the taxonomic ID: https://img.jgi.doe.gov/cgi-b
 
 
 Bin 11, 18, 9: Those 3 bins are closest to Pirellulales (Bacteria, PVC group, Planctomycetes, Planctomycetia)
+
 Bin 12: Closest to Nitrosopumilus maritimus SCM1 (t641228499)
+
+Bin 5: This bin seems to be a Gammaproteobacteria closest to Chromatiales and some unclassified Gammaproteobacteria, but is not as close to Methylococcales or Thiotrichales for example
+
