@@ -355,6 +355,11 @@ relate to the type of sequencing data you are mapping?**
 
 **1. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
 
+|                      | Expressed Genes | Not Expressed Genes |
+| -------------------- | --------------- | ------------------- |
+| SRR4342137 (Oxic)    | | |
+| SRR4342139 (Hypoxic) | | |
+
 **2. In the metagenomics project, ​the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
 
 # Phylogenetic placement
