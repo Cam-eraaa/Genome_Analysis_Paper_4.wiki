@@ -24,6 +24,11 @@ The main analyses included in this paper are:
 | 8 | Mapping/Aligner | BWA | ~ 4-6 h (2 cores) | fasta/fastq | Alignment in SAM format. |
 | 9 | Read counting | HTSeq | | Aligned reads (SAM) + .gff file | Table |
 | 10 | Basic phylogenetic placement to bins | PhyloPhlan | ~6 hours (2 cores) | genome file + multifasta (.faa) | Newick tree file + PhyloXML file |
+
+
+**Schema of the project plan:**
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/Project_Plan_Schema.png)
+
 ## Time frame of the project
 Deadlines:
 | Day | Metagenomics | Steps |
