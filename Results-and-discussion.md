@@ -355,10 +355,16 @@ relate to the type of sequencing data you are mapping?**
 
 **1. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
 
+Here is a link for more results on the count distribution: [Results](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/5_read_counting/count_distribution.txt)
+
+
+This table counts the number of genes expressed once or more:
 |                      | Expressed Genes | Not Expressed Genes |
 | -------------------- | --------------- | ------------------- |
-| SRR4342137 (Oxic)    | | |
-| SRR4342139 (Hypoxic) | | |
+| SRR4342137 (Oxic)    | 6917 (22.6%)    | 23447 (77.4%)       |
+| SRR4342139 (Hypoxic) | 7877 (25.9%)    | 22487 (74.1%)       |
+
+In average, ~25% of the genes are expressed in both Oxic and Hypoxic environment. However it depends on the bin, for example in both environments, the bin 12 genome has ~58% of expressed genes (expressed once or more). It also depends on what we call an expressed gene, where do we draw the line?
 
 **2. In the metagenomics project, ​the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
 
@@ -386,21 +392,6 @@ relate to the type of sequencing data you are mapping?**
 | Bin 1 | Euryarchaeota | p_Euryarcheota |
 
 Where to find the species behind the taxonomic ID: https://img.jgi.doe.gov/cgi-bin/w/main.cgi
-
-| Bin 2 | t646311917 |
-| Bin 6 |  |
-| Bin 7 | t640427148 |
-| Bin 8 |  |
-| Bin 10 |  |
-| Bin 15 |  |
-| Bin 16 | t647533202 |
-| Bin 18 |  |
-| Bin 19 |  |
-| Bin 21 |  |
-| Bin 22 |  |
-| Bin 25 | Bacteroidete |
-| Bin 26 |  |
-
 
 Bin 11, 18, 9: Those 3 bins are closest to Pirellulales (Bacteria, PVC group, Planctomycetes, Planctomycetia)
 
