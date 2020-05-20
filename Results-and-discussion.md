@@ -1,4 +1,5 @@
-# Reads preprocessing
+# Reads preprocessing (Trimmomatic)
+
 **1. How many reads have been discarded after trimming?**
 | | SRR4342137 | SRR4342139 |
 | - | -: | -: |
@@ -20,7 +21,7 @@ Trimming the RNA here is reducing the number of reads, which is reducing the cov
 
 >SLIDINGWINDOW: Performs a sliding window trimming approach. It starts scanning at the 5‟ end and clips the read once the average quality within the window falls below a threshold.
 
-# Reads quality control
+# Reads quality control (FastQC + MultiQC)
 Example of fastq files (Untrimmed RNA):
 ```
 $ zcat /proj/g2020008/4_Thrash_2017/RNA_untrimmed/SRR4342137.1.fastq.gz | head -n 4
@@ -76,7 +77,7 @@ _DNA trimmed per sequence GC content_:
 
 This repartition of GC content is an issue because it doesn't follow a normal distribution. Usually we could say that there is a risk that contamination occurred but here we have metadata so different organisms have different GC content.
 
-# Metagenome assembly
+# Metagenome assembly (Megahit)
 
 **1. What intermediate steps generate informative output about the assembly?**
 
@@ -112,7 +113,7 @@ cat final.contigs.fa | grep -v ">" | grep -c "[^AGTC]"
 0
 ```
 
-# Assembly evaluation
+# Assembly evaluation (MetaQuast)
 | Genome statistics | final.contigs |
 | - | - |
 | Genome fraction (%) | 0.056 |
@@ -182,7 +183,7 @@ N75 and N90 are the same as N50 except the percentage of the statistic is respec
 
 In our case here it is expected to have very few contigs mapping back to the reference genomes because we are using uncultivated data, which leads us into thinking that all the genomes present in our assembly are not necessarily into public databases yet. It doesn't necessarily mean our assembly is bad, but it seems biased because the majority of the reads are not identifiable.
 
-# Binning
+# Binning (Metabat)
 
 | Bin | # contigs |
 | - | - |
@@ -221,7 +222,7 @@ In our case here it is expected to have very few contigs mapping back to the ref
 
 There are 178 922 contigs in the metagenome assembly and there are a total of 11 507 contigs in our bins. At first sight, the numbers don't add up. This is due to the procedures of dataset construction in Metabat where the minimum contig size is 2 500 bp with 31 overlapped bases.
 
-# Binning evaluation
+# Binning evaluation (CheckM)
 | Bin Id | Marker lineage | Completeness | Contamination | Strain heterogeneity |
 | - | - | - | - | - |
 | bin_25 | root (UID1) | 100.00 | 776.64 | 4.44 |        
@@ -260,7 +261,7 @@ There are 178 922 contigs in the metagenome assembly and there are a total of 11
 
 **4. Is it useful to have a rough ID of your assembled genome? Why?**
 
-# Functional annotation
+# Functional annotation (Prokka)
 
 | Bin    | Kingdom  | Contigs | Bases      | CDS    | tmRNA | tRNA | rRNA | Repeat region | Hypothetical proteins |
 | ------ | -------- | ------- | ---------- | ------ | ----- | ---- | ---- | ------------- | --------------------- |
@@ -304,7 +305,7 @@ There are 178 922 contigs in the metagenome assembly and there are a total of 11
 
 **6. How comparable are the results obtained from two different structural annotation softwares?**
 
-# Mapping + Post mapping analyses
+# Mapping + Post mapping analyses (BWA + Samtools)
 
 **1. What percentage of your reads map back to your contigs? Why do you think that is?**
 
@@ -351,7 +352,7 @@ relate to the type of sequencing data you are mapping?**
 
 **7. What is the structure of a SAM file, and how does it relate to a BAM file?**
 
-# Read counting
+# Read counting (Htseq)
 
 **1. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
 
@@ -368,7 +369,7 @@ In average, ~25% of the genes are expressed in both Oxic and Hypoxic environment
 
 **2. In the metagenomics project, ​the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
 
-# Phylogenetic placement
+# Phylogenetic placement (PhyloPhlan)
 
 ![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/phylogenetic_tree.png)
 
