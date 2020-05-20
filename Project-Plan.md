@@ -27,7 +27,7 @@ The main analyses included in this paper are:
 
 
 **Schema of the project plan:**
-![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/Project_Plan_Schema.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/project_plan_schema_2.png)
 
 ## Time frame of the project
 Deadlines:
