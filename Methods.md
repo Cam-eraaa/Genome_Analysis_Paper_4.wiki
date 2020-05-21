@@ -47,11 +47,13 @@ rm *.zip
 multiqc .
 ```
 
+The output here is one HTML report that summarise the FastQC output.
+
 # Metagenome assembly (Megahit)
 
 Now that we are certain of our reads quality, we have to assemble them into contigs. Since we have bacterial genomes and short reads, we are expecting lost of contigs.
 
-Here we are using Megahit to assemble our DNA reads into contigs, here is a [tutorial](https://github.com/voutcn/megahit).
+Here we are using Megahit to assemble our DNA reads into contigs, here is a [tutorial](https://github.com/voutcn/megahit). Here we are pooling the reads from both oxic and hypoxic environments because we are handling DNA, which means that the type of environment is not giving bias to our assembly and it will also help assembling since there will be more reads.
 
 Parameters (for advanced usage):
 * --kmin-1pass
@@ -61,12 +63,37 @@ Parameters (for advanced usage):
 
 Example:
 ```
-megahit --kmin-1pass --k-min 65 --k-max 105 --k-step 10 -1 /proj/g2020008/4_Thrash_2017/DNA_trimmed/SRR4342129_1.paired.trimmed.fastq.gz,/proj/g2020008/4_Thrash_2017/DNA_trimmed/SRR4342133_1.paired.trimmed.fastq.gz -2 /proj/g2020008/4_Thrash_2017/DNA_trimmed/SRR4342129_2.paired.trimmed.fastq.gz,/proj/g2020008/4_Thrash_2017/DNA_trimmed/SRR4342133_2.paired.trimmed.fastq.gz -o /home/camil/private/Genome_Analysis_Paper_4/analyses/1_assembly/1_2_metagenome_assembly/
+raw_DNA=/proj/g2020008/4_Thrash_2017/DNA_trimmed
+output=/home/camil/private/Genome_Analysis_Paper_4/analyses/1_assembly
+
+megahit --kmin-1pass --k-min 65 --k-max 105 --k-step 10 -1 \
+${raw_RNA}/SRR4342129_1.paired.trimmed.fastq.gz,${raw_RNA}/SRR4342133_1.paired.trimmed.fastq.gz -2 \
+${raw_RNA}/SRR4342129_2.paired.trimmed.fastq.gz,${raw_RNA}/SRR4342133_2.paired.trimmed.fastq.gz -o \
+${output}/1_2_metagenome_assembly/
 ```
+
+The output here are contigs in fast format (.fa)
+
+# Binning (Metabat)
+
+After assembling the reads into contigs and since we are working on a metagenome, those different contigs belong to different organisms, hence the need to classify those contigs (binning).
 
 # Assembly evaluation (MetaQuast)
 
-# Binning (Metabat)
+The assembly then needs to be evaluated in order to check the quality. We want to make statistics with the number of contigs, the length of the assembly, the length of the largest contig and also statistics like N50 or N90.
+
+Here we are using MetaQuast from Quast, here is a [tutorial](http://quast.sourceforge.net/docs/manual.html). No particular parameters were set besides the necessary ones (-o for the output directory, -1 for the forward strand and -2 for the reverse strand). The data used here is not the contigs but the bins (composed of contigs), this will not be a problem for the assessment of the assembly quality since we are still handling fasta files of contigs.
+
+Example (NB: here 'input' is used to qualify both the input and the output because the bins are in this folder and the assembly evaluation will be in a folder next to the bins):
+```
+input=/home/camil/private/Genome_Analysis_Paper_4/analyses/2_binning/
+raw_DNA=/proj/g2020008/4_Thrash_2017/DNA_trimmed/
+
+metaquast.py -t 2 ${input} -o ${input}2_2_assembly_evaluation \
+-1 ${raw_DNA}*_1.paired.trimmed.fastq.gz -2 ${raw_DNA}*_1.paired.trimmed.fastq.gz
+```
+
+The output here is a series of files but the important ones are HTML reports (report.html + icarus.html).
 
 # Binning evaluation (CheckM)
 
