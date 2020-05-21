@@ -43,6 +43,16 @@ Deadlines:
 ## Type of data
 Here we will mainly be handling sequence data. In the article they say that "DNA and RNA were sequenced separately [...] with Illumina HiSeq 2000 chemistry to generate 100bp". However due to the fact that the dataset is too big to run analyses in a realistic time, we are here working with a subset. We will therefore get slightly different results compared to the initial study, the running time will also be reduced thanks to this.
 
+In the original study, they worked on 6 samples from hypoxic (dissolved oxygen (DO) below 2mg/liter) and oxic environments from offshore of the region between Atchafalaya Bay and Terrebonne Bay. However as explained previously we can't use all the data they had, so we are working here with only 2 of their samples: D1 and D3.
+
+Raw data:
+* Trimmed DNA
+  * Site-D1-DNA (SRR4342129) -> Oxic
+  * Site-D3-DNA (SRR4342133) -> Hypoxic
+* Untrimmed RNA
+  * Site-D1-RNA (SRR4342137) -> Oxic
+  * Site-D3-RNA (SRR4342139) -> Hypoxic
+
 In the original study, metagenomic binning recovered 20 genomes from seven uncultivated lineages:
 * MGII
 * SAR406
@@ -51,6 +61,7 @@ In the original study, metagenomic binning recovered 20 genomes from seven uncul
 * Peregrinibacteria
 * PAUC34F
 * ACD39
+
 ## Data organisation
 Working with large sets of data requires good data organisation. Here we will store the metadata in a spreadsheet. Organising the working directory is also an important when working with large sets of data, it includes giving informative names, compressing the files (especially .fastq and .sam) and separating code and data. Here is the way we shall organise our working directory:
 ```
