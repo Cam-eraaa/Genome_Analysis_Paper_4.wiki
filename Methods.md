@@ -78,6 +78,15 @@ The output here are contigs in fast format (.fa)
 
 After assembling the reads into contigs and since we are working on a metagenome, those different contigs belong to different organisms, hence the need to classify those contigs (binning).
 
+We are using Metabat for the binning of our contigs, here is a [tutorial](https://bitbucket.org/berkeleylab/metabat/wiki/Home). The data we are using here are the pooled contigs from the assembly. Here no parameter other than the mandatory ones are needed.
+
+Example:
+```
+contigs=/home/camil/private/Genome_Analysis_Paper_4/analyses/1_assembly/1_2_metagenome_assembly
+output=/home/camil/private/Genome_Analysis_Paper_4/analyses/2_binning
+metabat2 -t 2 -i ${contigs}/final.contigs.fa -o ${output}/metabat_results
+```
+
 # Assembly evaluation (MetaQuast)
 
 The assembly then needs to be evaluated in order to check the quality. We want to make statistics with the number of contigs, the length of the assembly, the length of the largest contig and also statistics like N50 or N90.
@@ -96,6 +105,21 @@ metaquast.py -t 2 ${input} -o ${input}2_2_assembly_evaluation \
 The output here is a series of files but the important ones are HTML reports (report.html + icarus.html).
 
 # Binning evaluation (CheckM)
+
+Now that we binned our contigs, we want to check the quality of the bins and a possible preliminary estimation of the organism.
+
+Here we are using CheckM to assess the quality of our bins, here is a [tutorial](https://github.com/Ecogenomics/CheckM/wiki/Quick-Start)
+
+Parameters:
+* -x fa
+* --reduced_tree
+
+Example:
+```
+bins=/home/camil/private/Genome_Analysis_Paper_4/analyses/2_binning
+output=/home/camil/private/Genome_Analysis_Paper_4/analyses/3_binning_assessment_annotation/3_1_binning_evaluation
+checkm lineage_wf -t 4 -x fa --reduced_tree ${bins} ${output}
+```
 
 # Functional annotation (Prokka)
 
