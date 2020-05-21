@@ -87,6 +87,8 @@ output=/home/camil/private/Genome_Analysis_Paper_4/analyses/2_binning
 metabat2 -t 2 -i ${contigs}/final.contigs.fa -o ${output}/metabat_results
 ```
 
+The output here is bins in fasta format.
+
 # Assembly evaluation (MetaQuast)
 
 The assembly then needs to be evaluated in order to check the quality. We want to make statistics with the number of contigs, the length of the assembly, the length of the largest contig and also statistics like N50 or N90.
@@ -106,7 +108,7 @@ The output here is a series of files but the important ones are HTML reports (re
 
 # Binning evaluation (CheckM)
 
-Now that we binned our contigs, we want to check the quality of the bins and a possible preliminary estimation of the organism.
+Now that we binned our contigs, we want to check the quality of the bins (like the completeness and the contamination) and a possible preliminary estimation of the organism.
 
 Here we are using CheckM to assess the quality of our bins, here is a [tutorial](https://github.com/Ecogenomics/CheckM/wiki/Quick-Start)
 
@@ -121,9 +123,44 @@ output=/home/camil/private/Genome_Analysis_Paper_4/analyses/3_binning_assessment
 checkm lineage_wf -t 4 -x fa --reduced_tree ${bins} ${output}
 ```
 
+Here the output is notably a table with genome statistics along with other files.
+
 # Functional annotation (Prokka)
 
+It's now time to annotate the bins (genomes) to predict what genetic elements it encodes.
+
+Here we are using Prokka, here is a [tutorial](https://github.com/tseemann/prokka#invoking-prokka). Here we are placing the annotated genomes in a file corresponding to it's domain (bacteria or archaea) estimated by the previous step with CheckM. Here we don't have to run any particular parameter apart from the mandatory ones.
+
+Example (here for bin 2):
+```
+output=/home/camil/private/Genome_Analysis_Paper_4/analyses/3_binning_assessment_annotation
+input=/home/camil/private/Genome_Analysis_Paper_4/analyses/2_binning
+
+prokka --outdir ${output}/bacteria/bin_2 --prefix bin_2 ${input}/bin_2.fa
+```
+
+The output of this analysis is a series of files for each bin but the most notable ones are the .faa and .gff files.
+
 # Mapping + Post mapping analyses (BWA + Samtools)
+
+Now that we have our bins (genomes), we want to map the RNA to those genomes in order to know about the expression of the genes. This is where we start to know the difference between the expression of the genes in a hypoxic or oxic environment.
+
+Here we are using the software BWA (here is a [tutorial](http://bio-bwa.sourceforge.net/bwa.shtml)) to map the RNA to the bins and then we use Samtools to change the .sam files to .bam files which are less voluminous. 
+
+Example (here for bin 1 in an oxic environment):
+```
+bin=/home/camil/private/Genome_Analysis_Paper_4/analyses/2_binning
+trimmed_RNA=/home/camil/private/trimmed_RNA
+output=/home/camil/private/Genome_Analysis_Paper_4/analyses/4_rna_mapping
+
+bwa mem -t 2 ${bin}/bin_1.fa ${trimmed_RNA}/SRR4342137_1_paired.fastq.gz ${trimmed_RNA}/SRR4342137_2_paired.fastq.gz > ${output}/bin_1_mapped_2137.sam
+samtools view -S -b ${output}/bin_1_mapped_2137.sam > ${output}/bin_1_mapped_2137.bam
+samtools sort ${output}/bin_1_mapped_2137.bam > ${output}/bin_1_mapped_2137_sorted.bam
+rm ${output}/bin_1_mapped_2137.sam
+rm ${output}/bin_1_mapped_2137.bam
+```
+
+The output here is a .bam file.
 
 # Read counting (Htseq)
 
