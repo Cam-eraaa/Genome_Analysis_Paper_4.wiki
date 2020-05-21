@@ -164,4 +164,8 @@ The output here is a .bam file.
 
 # Read counting (Htseq)
 
+Here we are using Htseq to count the reads, here is a [tutorial](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count).
+
 # Phylogenetic placement (PhyloPhlan)
+
+Here we are using PhyloPhlan to place the bins, here is a [tutorial](https://bitbucket.org/biobakery/biobakery/wiki/phylophlan#rst-header-phylogenetic-tree-building-with-any-sets-of-genomes).
