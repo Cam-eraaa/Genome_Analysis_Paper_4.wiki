@@ -49,6 +49,21 @@ multiqc .
 
 # Metagenome assembly (Megahit)
 
+Now that we are certain of our reads quality, we have to assemble them into contigs. Since we have bacterial genomes and short reads, we are expecting lost of contigs.
+
+Here we are using Megahit to assemble our DNA reads into contigs, here is a [tutorial](https://github.com/voutcn/megahit).
+
+Parameters (for advanced usage):
+* --kmin-1pass
+* --k-min 65
+* --k-max 105
+* --k-step 10
+
+Example:
+```
+megahit --kmin-1pass --k-min 65 --k-max 105 --k-step 10 -1 /proj/g2020008/4_Thrash_2017/DNA_trimmed/SRR4342129_1.paired.trimmed.fastq.gz,/proj/g2020008/4_Thrash_2017/DNA_trimmed/SRR4342133_1.paired.trimmed.fastq.gz -2 /proj/g2020008/4_Thrash_2017/DNA_trimmed/SRR4342129_2.paired.trimmed.fastq.gz,/proj/g2020008/4_Thrash_2017/DNA_trimmed/SRR4342133_2.paired.trimmed.fastq.gz -o /home/camil/private/Genome_Analysis_Paper_4/analyses/1_assembly/1_2_metagenome_assembly/
+```
+
 # Assembly evaluation (MetaQuast)
 
 # Binning (Metabat)
