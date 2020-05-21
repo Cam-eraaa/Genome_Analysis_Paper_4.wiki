@@ -164,8 +164,39 @@ The output here is a .bam file.
 
 # Read counting (Htseq)
 
+Now that we have our RNA mapped to our bins, we want to know how many reads are mapped to genetic features (genes) and which ones.
+
 Here we are using Htseq to count the reads, here is a [tutorial](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count).
+
+Parameters:
+* -f bam
+* -r pos
+* -t CDS
+* -i ID
+
+Example:
+```
+bam_file_dir=/home/camil/private/Genome_Analysis_Paper_4/analyses/4_rna_mapping
+gff_file_dir=/home/camil/private/Genome_Analysis_Paper_4/analyses/3_binning_assessment_annotation/3_2_functional_annotation
+output=/home/camil/private/Genome_Analysis_Paper_4/analyses/5_read_counting
+
+htseq-count -f bam -r pos -t CDS -i ID --stranded=no \
+${bam_file_dir}/${bin}_mapped_2137_sorted.bam \
+<(sed '/##FASTA/,$d' ${gff_file_dir}/archaea/${bin}/${bin}.gff) \
+> ${output}/${bin}_count_2137.out
+```
+
+Here the output is containing genetic elements with the number of time it appears, however the name is not given and we have the ID (for example: FAMFBBNH_00001	6). In order to get the names of those elements, I wrote a script that changes the ID for the name of the element and writes out the list of the top 20 most expressed elements with the number of expressed and not expressed elements, for each bin and oxic/hypoxic environment.
 
 # Phylogenetic placement (PhyloPhlan)
 
+Now we want to know exactly with what organisms we are working with, that's why we want to place our bins in a phylogenetic tree.
+
 Here we are using PhyloPhlan to place the bins, here is a [tutorial](https://bitbucket.org/biobakery/biobakery/wiki/phylophlan#rst-header-phylogenetic-tree-building-with-any-sets-of-genomes).
+
+Example (NB: here not all steps to the script are put, only the execution command):
+```
+phylophlan.py -t -i metagenome --nproc 2
+```
+
+The output here is a Newick tree. It is quite a big tree, therefore we have to use a visualisation tool that allows a circular representation, which was fount on the Interactive Tree of Life website ([link](https://itol.embl.de))
