@@ -108,7 +108,7 @@ After running those commands, we obtain a total number of contigs of 334 965 and
 
 **4. What is the difference between a ‘contig’ and a ‘unitig’? What is the difference between a ‘contig’ and a ‘scaffold’?**
 
-According to Pacific Biosciences Hybrid Assembly Practical (https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf):
+According to Pacific Biosciences Hybrid Assembly Practical ([https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf](https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf)):
 
 >Contig: A maximal set of reads in a layout which in aggregate cover a contiguous interval.
 
@@ -280,13 +280,26 @@ Now if we look at the number of contigs larger than 2,5kbp, we get 12 615 contig
 
 **1. How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?**
 
+According to the Computational Genomics Manual ([https://linsalrob.github.io/ComputationalGenomicsManual/CheckM/](https://linsalrob.github.io/ComputationalGenomicsManual/CheckM/)):
+> The completeness is an estimate of the fraction of genes that are expected to be there which were actually found. The contamination is based on identifying the number of single copy genes, that should only be there once.
+
+Here, CheckM estimates the completeness and the contamination of our genomes by "using marker genes that are specific to a genome's inferred lineage within a reference genome tree". ([https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/))
+
+It doesn't actually reflects the actual completeness and contamination of our genomes because, as mentioned before, CheckM uses reference genomes and here we're handling data that belonging to "microbial dark matter" which is not very well documented.
+
 **2. What is the difference between the estimates of “contamination” and “heterogeneity”?**
 
 **3. How precise are the taxonomic ID’s you initially got?**
 
+It depends on the bin, some bins are only estimated at the phylum level (bacteria or archaea) and some are a bit more precise like bin 5 (c__Gammaproteobacteria).
+
 **4. Is it useful to have a rough ID of your assembled genome? Why?**
 
+It is always useful to have even a bare estimation of the assembled genome. First it can assure us that we are going in the good direction, if here the ID of our assembled genome was from anything else than bacteria or archaea, it could mean that there is a problem. It's also useful for further analysis when we want to cross the results and be assured that what we found is right.
+
 # Functional annotation (Prokka)
+
+** How many features of each kind are detected in your contigs? How many genes are annotated as ‘hypothetical protein’? **
 
 | Bin    | Kingdom  | Contigs | Bases      | CDS    | tmRNA | tRNA | rRNA | Repeat region | Hypothetical proteins |
 | ------ | -------- | ------- | ---------- | ------ | ----- | ---- | ---- | ------------- | --------------------- |
@@ -320,15 +333,21 @@ Now if we look at the number of contigs larger than 2,5kbp, we get 12 615 contig
 
 **1. What types of features are detected by the software? Which ones are more reliable a priori?**
 
-**2. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
+Detected types of features in our analysis consist of contigs, bases, CDS, tmRNA, tRNA, rRNA and repeat region (represented in the previous table).
+
+**2. Do you detect the same number of features as the authors? How do they differ?**
 
 **3. Why is it more difficult to do the functional annotation in eukaryotic genomes?**
 
-**4. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
+**4. Hypothetical protein number: Why is that so? How would you tackle that problem?**
 
 **5. How can you evaluate the quality of the obtained functional annotation?**
 
+Ideally we could compare it to the one of another software in order to cross the results and estimate how reliable they are. Or we could also check the e-value of the proteins that were found, however here in our case it's not as reliable as if we were working on already existing genomes. Proteins or hypothetical proteins might have a low e-value simply because they belong to a genome that is not yet referenced.
+
 **6. How comparable are the results obtained from two different structural annotation softwares?**
+
+While the usage of two different structural annotation softwares is useful, in our case we couldn't exactly compare them. That's because we are not working on reference genomes and that means we can't use this third source to say one was better than the other.
 
 # Mapping + Post mapping analyses (BWA + Samtools)
 
@@ -366,6 +385,8 @@ Now if we look at the number of contigs larger than 2,5kbp, we get 12 615 contig
 
 **2. What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
+
+
 **3. What percentage of reads map to genes?**
 
 **4. How many reads do not map to genes? What does that mean? How does that
@@ -399,6 +420,8 @@ In average, ~25% of the genes are expressed in both Oxic and Hypoxic environment
 ![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/images/phylogenetic_tree.png)
 
 **How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?**
+
+The taxonomic IDs are more precise than the ones we've found in CheckM, but for some them, they were as precise as CheckM. In order to improve our results we could cross our results with the ones of other databases in order to get a better idea. However it is expected in our case that we won't be able to find the most precise taxonomic ID for all our bins. Erroneous IDs is a problem because we don't want to end up with wrong conclusions about organisms that might not even belong to this environment.
 
 | Bin | Closest group/species | Predicted by CheckM |
 | - | - | - |
