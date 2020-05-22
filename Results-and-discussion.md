@@ -79,10 +79,18 @@ This repartition of GC content is an issue because it doesn't follow a normal di
 
 # Metagenome assembly (Megahit)
 
-**1. What intermediate steps generate informative output about the assembly?**
+**1. What information can you get from the plots and reports given by the assembler?**
+
+We don't get any plot or report from Megahit, however we get some statistics in the output:
+
+```
+--- [STAT] 334965 contigs, total 278179987 bp, min 200 bp, max 256554 bp, avg 830 bp, N50 965 bp
+```
+
+**2. What intermediate steps generate informative output about the assembly?**
 
 
-**2. How many contigs do you expect? How many do you obtain?**
+**3. How many contigs do you expect? How many do you obtain?**
 
 The assembly performed in the article produced 28 080 contigs that are larger than 3kbp. However we can't expect that many contigs larger than 3kbp because we are starting off with a smaller subset of reads (413 094 662 DNA reads in the original study and 104 015 617 unique DNA reads in our subset). That is almost 4 times smaller, which means the coverage is reduced and therefore we are supposed to get less contigs longer than 3kbp.
 
@@ -98,7 +106,7 @@ $ cat ${path}/final.contigs.fa | grep -v ">" | awk 'length($0) > 3000' | wc -l
 
 After running those commands, we obtain a total number of contigs of 334 965 and then 9 195 contigs bigger than 3kbp. Those numbers seem consistent with our 'estimation'.
 
-**3. What is the difference between a ‘contig’ and a ‘unitig’? What is the difference between a ‘contig’ and a ‘scaffold’?**
+**4. What is the difference between a ‘contig’ and a ‘unitig’? What is the difference between a ‘contig’ and a ‘scaffold’?**
 
 According to Pacific Biosciences Hybrid Assembly Practical (https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf):
 
@@ -108,11 +116,11 @@ According to Pacific Biosciences Hybrid Assembly Practical (https://www.nbic.nl/
 
 >Scaffold: A maximal set of contigs in a layout that are connected together by mate-links.
 
-**4. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?**
+**5. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?**
 
 k-mers are all the sub-chains of k length contained in a character chain. The benefit of small k-mers is that it increases the chances of all the k-mers to overlap (better for the Brujin graph), however it also a problem because if they are too small, the Brujin graph will have too many complicated paths. On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs. Knowing that in the paper they chose a minimum size of k-mer of 65 and a maximum size of k-mer of 105, I chose the same for my assembly.
 
-**5. Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
+**6. Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
 
 In order to find out wether there are any other letter apart from AGTC, we run the grep command by excluding every identifier line (with -v ">") and then count any line that is not entirely made of AGTC letters. The result indicates that there are no other letter apart from AGTC in the assembly
 
@@ -136,8 +144,8 @@ cat final.contigs.fa | grep -v ">" | grep -c "[^AGTC]"
 | # contigs (>= 10000 bp) | 1 049 |
 | # contigs (>= 25000 bp) | 195 |
 | # contigs (>= 50000 bp) | 54 |
-| Largest contig | 256554 |
-| Total length | 217954442 |
+| Largest contig | 256 554 |
+| Total length | 217 954 442 |
 | Total length (>= 0 bp) | 278 179 987 |
 | Total length (>= 1000 bp) | 135 797 101 |
 | Total length (>= 5000 bp) | 39 062 069 |
@@ -185,6 +193,8 @@ N75 and N90 are the same as N50 except the percentage of the statistic is respec
 
 **2. How does your assembly compare with the reference assembly? What can have caused the differences?**
 
+
+
 **3. Why do you think your assembly is better/worse than the public one?**
 
 **4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?**
@@ -229,6 +239,13 @@ In our case here it is expected to have very few contigs mapping back to the ref
 **2. Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?**
 
 There are 178 922 contigs in the metagenome assembly and there are a total of 11 507 contigs in our bins. At first sight, the numbers don't add up. This is due to the procedures of dataset construction in Metabat where the minimum contig size is 2 500 bp with 31 overlapped bases.
+
+```
+$ cat ${path}/final.contigs.fa | grep -v ">" | awk 'length($0) > 2500' | wc -l
+12615
+```
+
+Now if we look at the number of contigs larger than 2,5kbp, we get 12 615 contigs, which is already a much better result. We can now say that a big majority of the contigs are discarded because of their size. Then we can guess that the remaining discarded contigs were discarded because they didn't have enough overlapped bases.
 
 # Binning evaluation (CheckM)
 | Bin Id | Marker lineage | Completeness | Contamination | Strain heterogeneity |
