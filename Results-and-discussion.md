@@ -84,11 +84,19 @@ This repartition of GC content is an issue because it doesn't follow a normal di
 
 **2. How many contigs do you expect? How many do you obtain?**
 
-The assembly performed in the article produced 28 080 contigs that are larger than 3kbp. In our assembly we obtained 334 965 contigs
+The assembly performed in the article produced 28 080 contigs that are larger than 3kbp. However we can't expect that many contigs larger than 3kbp because we are starting off with a smaller subset of reads (413 094 662 DNA reads in the original study and 104 015 617 unique DNA reads in our subset). That is almost 4 times smaller, which means the coverage is reduced and therefore we are supposed to get less contigs longer than 3kbp.
+
 ```
-$ grep -c ">" /home/camil/private/Genome_Analysis_Paper_4/analyses/1_assembly/1_2_metagenome_assembly/final.contigs.fa 
+$ path=/home/camil/private/Genome_Analysis_Paper_4/analyses/1_assembly/1_2_metagenome_assembly
+
+$ grep -c ">" ${path}/final.contigs.fa 
 334965
+
+$ cat ${path}/final.contigs.fa | grep -v ">" | awk 'length($0) > 3000' | wc -l
+9195
 ```
+
+After running those commands, we obtain a total number of contigs of 334 965 and then 9 195 contigs bigger than 3kbp. Those numbers seem consistent with our 'estimation'.
 
 **3. What is the difference between a ‘contig’ and a ‘unitig’? What is the difference between a ‘contig’ and a ‘scaffold’?**
 
