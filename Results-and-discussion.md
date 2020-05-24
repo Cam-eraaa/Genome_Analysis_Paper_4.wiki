@@ -339,7 +339,7 @@ Detected types of features in our analysis consist of contigs, bases, CDS, tmRN
 
 **3. Why is it more difficult to do the functional annotation in eukaryotic genomes?**
 
-First of all,  prokaryotic genomes have a higher gene density compared to eukaryotes
+One of the reasons it is more difficult in eukaryotic genomes is because there introns/exons and alternative splicing.
 
 **4. Hypothetical protein number: Why is that so? How would you tackle that problem?**
 
