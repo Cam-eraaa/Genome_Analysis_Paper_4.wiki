@@ -299,7 +299,7 @@ It is always useful to have even a bare estimation of the assembled genome. Firs
 
 # Functional annotation (Prokka)
 
-** How many features of each kind are detected in your contigs? How many genes are annotated as ‘hypothetical protein’? **
+**How many features of each kind are detected in your contigs? How many genes are annotated as ‘hypothetical protein’?**
 
 | Bin    | Kingdom  | Contigs | Bases      | CDS    | tmRNA | tRNA | rRNA | Repeat region | Hypothetical proteins |
 | ------ | -------- | ------- | ---------- | ------ | ----- | ---- | ---- | ------------- | --------------------- |
@@ -339,7 +339,11 @@ Detected types of features in our analysis consist of contigs, bases, CDS, tmRN
 
 **3. Why is it more difficult to do the functional annotation in eukaryotic genomes?**
 
+First of all,  prokaryotic genomes have a higher gene density compared to eukaryotes
+
 **4. Hypothetical protein number: Why is that so? How would you tackle that problem?**
+
+Here the number of hypothetical protein is quite high due to the fact that we are analysing proteins that belong to relatively unknown genomes and prokka compares the genes with datasets of sequences. A way to tackle that problem would be to change the e-value parameter in the command (by default the cut off is 1e-06), use another database or ideally analyse manually hypothetical protein that we are interested in (maybe the most expressed ones).
 
 **5. How can you evaluate the quality of the obtained functional annotation?**
 
@@ -385,7 +389,16 @@ While the usage of two different structural annotation softwares is useful, in o
 
 **2. What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
+mRNA is the product of transcription of DNA. It is mainly composed of:
+* Coding regions (CDS)
+* Untralsated regions (5' UTR and 3' UTR)
+* Poly A tail (in 3')
 
+Out of those three components, only the coding region and untranslated regions come from the DNA and the remaining poly A tail is added. Since the poly A tail doesn't come from DNA, it can't be mapped to it if a part of this tail is in the read. This is an issue that can happen in both prokaryotes and eukaryotes. 
+
+Another issue in both prokaryotes and eukaryotes is repeated sequences. Some reads can map back more than once on the genome because of repeated sequences, BWA's strategy to this challenge is that repetitive hits are randomly chosen to avoid over-expression when read counting. While this is not a problem for the mapping in itself, this can cause some issues later when read counting because some reads will be mapped to repetitive sequences in the wrong genes and they could be considered as expressed genes when in reality they are not or not as much.
+
+Eukaryotes have an additional issue that can cause more problems: introns/exons. Since introns are part of the DNA that is not found in mRNA, some reads from mRNA that contain information from 2 exons will likely not be mapped correctly.
 
 **3. What percentage of reads map to genes?**
 
@@ -394,9 +407,9 @@ relate to the type of sequencing data you are mapping?**
 
 **5. What do you interpret from your read coverage differences across the genome?**
 
-**6. Do you see big differences between replicates?**
+Differences in coverage across one genome come from the fact that some genes are more expressed than others and therefore have more coverage than the others. When we look at the differences across several genomes it might come from the fact that one organism might be more present than some others.
 
-**7. What is the structure of a SAM file, and how does it relate to a BAM file?**
+**6. What is the structure of a SAM file, and how does it relate to a BAM file?**
 
 # Read counting (Htseq)
 
