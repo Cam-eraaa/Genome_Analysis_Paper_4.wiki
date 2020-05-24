@@ -87,10 +87,7 @@ We don't get any plot or report from Megahit, however we get some statistics in 
 --- [STAT] 334965 contigs, total 278179987 bp, min 200 bp, max 256554 bp, avg 830 bp, N50 965 bp
 ```
 
-**2. What intermediate steps generate informative output about the assembly?**
-
-
-**3. How many contigs do you expect? How many do you obtain?**
+**2. How many contigs do you expect? How many do you obtain?**
 
 The assembly performed in the article produced 28 080 contigs that are larger than 3kbp. However we can't expect that many contigs larger than 3kbp because we are starting off with a smaller subset of reads (413 094 662 DNA reads in the original study and 104 015 617 unique DNA reads in our subset). That is almost 4 times smaller, which means the coverage is reduced and therefore we are supposed to get less contigs longer than 3kbp.
 
@@ -106,7 +103,7 @@ $ cat ${path}/final.contigs.fa | grep -v ">" | awk 'length($0) > 3000' | wc -l
 
 After running those commands, we obtain a total number of contigs of 334 965 and then 9 195 contigs bigger than 3kbp. Those numbers seem consistent with our 'estimation'.
 
-**4. What is the difference between a ‘contig’ and a ‘unitig’? What is the difference between a ‘contig’ and a ‘scaffold’?**
+**3. What is the difference between a ‘contig’ and a ‘unitig’? What is the difference between a ‘contig’ and a ‘scaffold’?**
 
 According to Pacific Biosciences Hybrid Assembly Practical ([https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf](https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf)):
 
@@ -116,11 +113,11 @@ According to Pacific Biosciences Hybrid Assembly Practical ([https://www.nbic.nl
 
 >Scaffold: A maximal set of contigs in a layout that are connected together by mate-links.
 
-**5. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?**
+**4. What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?**
 
 k-mers are all the sub-chains of k length contained in a character chain. The benefit of small k-mers is that it increases the chances of all the k-mers to overlap (better for the Brujin graph), however it also a problem because if they are too small, the Brujin graph will have too many complicated paths. On the other end, having big k-mers has the benefit of having less paths in the graph, the construction of the genome will be easier, but the problem is that it increases the risk of k-mers not overlapping and therefore lead to a smaller number of contigs. Knowing that in the paper they chose a minimum size of k-mer of 65 and a maximum size of k-mer of 105, I chose the same for my assembly.
 
-**6. Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
+**5. Can you see any other letter apart from AGTC in your assembly? If so, what are those?**
 
 In order to find out wether there are any other letter apart from AGTC, we run the grep command by excluding every identifier line (with -v ">") and then count any line that is not entirely made of AGTC letters. The result indicates that there are no other letter apart from AGTC in the assembly
 
@@ -193,9 +190,11 @@ N75 and N90 are the same as N50 except the percentage of the statistic is respec
 
 **2. How does your assembly compare with the reference assembly? What can have caused the differences?**
 
-
+The number of contigs is quite different, as we saw before, the number of contigs larger than 2.5kbp in our assembly is 3 times smaller than the one in the original paper. The causes are that there are a fewer number of reads, therefore less coverage compared to the initial study.
 
 **3. Why do you think your assembly is better/worse than the public one?**
+
+That doesn't mean the assembly is better or worse because we didn't find anything we didn't expect. It is important to know about this bias in the next analyses.
 
 **4. When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?**
 
@@ -235,6 +234,10 @@ In our case here it is expected to have very few contigs mapping back to the ref
 | **Total** | 11 507 |
 
 **1. Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?**
+
+The contig coverage represents the number of overlapping reads for each base in one contig. This is important because the higher the coverage, the higher is the quality of the contig.
+
+The tetranucleotide frequency is the number of times a tetranucleotide (a sequence of 4 base pairs) appears in a read. This is a good feature to use because this frequency is highly conserved ([https://pubmed.ncbi.nlm.nih.gov/9588798/](https://pubmed.ncbi.nlm.nih.gov/9588798/)) and it can indicate that two contigs come from the same organism.
 
 **2. Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?**
 
@@ -289,6 +292,14 @@ It doesn't actually reflects the actual completeness and contamination of our ge
 
 **2. What is the difference between the estimates of “contamination” and “heterogeneity”?**
 
+From [https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/):
+
+> Genome contamination is estimated from the number of multicopy marker genes identified in each marker set
+
+>Contamination resulting from multiple strains or closely related species being binned into a single putative genome is identified by examining the AAI between multicopy marker genes. Specifically, a strain heterogeneity index is calculated as the fraction of multicopy gene pairs above a specified AAI threshold
+
+(AAI = amino acid identity)
+
 **3. How precise are the taxonomic ID’s you initially got?**
 
 It depends on the bin, some bins are only estimated at the phylum level (bacteria or archaea) and some are a bit more precise like bin 5 (c__Gammaproteobacteria).
@@ -297,6 +308,8 @@ It depends on the bin, some bins are only estimated at the phylum level (bacteri
 
 It is always useful to have even a bare estimation of the assembled genome. First it can assure us that we are going in the good direction, if here the ID of our assembled genome was from anything else than bacteria or archaea, it could mean that there is a problem. It's also useful for further analysis when we want to cross the results and be assured that what we found is right.
 
+From now on, we will only look at the bins with completeness between 70% and 100% and contamination lower than 10%.
+
 # Functional annotation (Prokka)
 
 **How many features of each kind are detected in your contigs? How many genes are annotated as ‘hypothetical protein’?**
@@ -304,88 +317,50 @@ It is always useful to have even a bare estimation of the assembled genome. Firs
 | Bin    | Kingdom  | Contigs | Bases      | CDS    | tmRNA | tRNA | rRNA | Repeat region | Hypothetical proteins |
 | ------ | -------- | ------- | ---------- | ------ | ----- | ---- | ---- | ------------- | --------------------- |
 | Bin 1  | Archaea  | 67      | 1 390 802  | 1 186  | 0     | 40   | 1    | 0             | 634                   |
-| Bin 2  | Bacteria | 259     | 1 151 514  | 1 281  | 0     | 34   | 0    | 0             | 574                   |
-| Bin 3  | Bacteria | 532     | 2 388 850  | 2 275  | 2     | 30   | 1    | 0             | 901                   |
 | Bin 4  | Bacteria | 42      | 1 677 445  | 1 515  | 1     | 36   | 1    | 0             | 585                   |
 | Bin 5  | Bacteria | 55      | 2 467 564  | 2 416  | 1     | 36   | 0    | 1             | 815                   |
-| Bin 6  | Bacteria | 83      | 256 895    | 227    | 0     | 1    | 0    | 0             | 143                   |
-| Bin 7  | Bacteria | 142     | 554 606    | 690    | 0     | 11   | 0    | 0             | 346                   |
-| Bin 8  | Archaea  | 112     | 403 782    | 377    | 0     | 12   | 0    | 0             | 243                   |
-| Bin 9  | Bacteria | 827     | 4 004 155  | 3 575  | 1     | 53   | 1    | 0             | 2 010                 |
-| Bin 10 | Bacteria | 1 232   | 6 719 941  | 6 770  | 1     | 88   | 1    | 0             | 2 412                 |
 | Bin 11 | Bacteria | 248     | 3 735 587  | 2 907  | 1     | 52   | 2    | 0             | 1 337                 |
-| Bin 12 | Archaea  | 526     | 2 575 051  | 3 080  | 0     | 39   | 0    | 0             | 1 743                 |
-| Bin 13 | Bacteria | 424     | 2 324 282  | 2 374  | 0     | 32   | 0    | 0             | 1 044                 |
 | Bin 14 | Bacteria | 258     | 1 599 620  | 1 486  | 0     | 37   | 1    | 0             | 622                   |
-| Bin 15 | Bacteria | 312     | 1 257 634  | 1 319  | 0     | 22   | 1    | 0             | 601                   |
-| Bin 16 | Bacteria | 378     | 1 631 292  | 1 545  | 1     | 9    | 0    | 0             | 463                   |
 | Bin 17 | Bacteria | 224     | 1 781 722  | 1 716  | 1     | 31   | 6    | 0             | 514                   |
-| Bin 18 | Bacteria | 263     | 922 515    | 755    | 0     | 8    | 0    | 0             | 441                   |
-| Bin 19 | Bacteria | 392     | 1 458 852  | 1 411  | 0     | 11   | 0    | 0             | 637                   |
 | Bin 20 | Bacteria | 291     | 2 644 130  | 2 416  | 1     | 32   | 0    | 2             | 951                   |
-| Bin 21 | Bacteria | 63      | 726 218    | 704    | 0     | 12   | 0    | 0             | 261                   |
-| Bin 22 | Bacteria | 338     | 1 582 332  | 1 545  | 0     | 8    | 0    | 0             | 646                   |
 | Bin 23 | Bacteria | 327     | 2 065 543  | 1 990  | 0     | 39   | 1    | 0             | 885                   |
 | Bin 24 | Bacteria | 339     | 2 028 291  | 1 821  | 0     | 29   | 0    | 0             | 832                   |
-| Bin 25 | Bacteria | 3 017   | 13 968 701 | 14 164 | 11    | 267  | 4    | 1             | 5 440                 |
-| Bin 26 | Bacteria | 311     | 1 425 117  | 1 384  | 1     | 25   | 0    | 0             | 455                   |
-| Bin 27 | Archaea  | 445     | 1 857 991  | 1 607  | 0     | 37   | 0    | 1             | 910                   |
 
 **1. What types of features are detected by the software? Which ones are more reliable a priori?**
 
 Detected types of features in our analysis consist of contigs, bases, CDS, tmRNA, tRNA, rRNA and repeat region (represented in the previous table).
 
-**2. Do you detect the same number of features as the authors? How do they differ?**
+**2. Why is it more difficult to do the functional annotation in eukaryotic genomes?**
 
-**3. Why is it more difficult to do the functional annotation in eukaryotic genomes?**
+One of the reasons it is more difficult in eukaryotic genomes is because there is alternative splicing. Alternative splicing is when one gene can code for multiple proteins and that hardens the detection of genes from the protein information.
 
-One of the reasons it is more difficult in eukaryotic genomes is because there introns/exons and alternative splicing.
-
-**4. Hypothetical protein number: Why is that so? How would you tackle that problem?**
+**3. Hypothetical protein number: Why is that so? How would you tackle that problem?**
 
 Here the number of hypothetical protein is quite high due to the fact that we are analysing proteins that belong to relatively unknown genomes and prokka compares the genes with datasets of sequences. A way to tackle that problem would be to change the e-value parameter in the command (by default the cut off is 1e-06), use another database or ideally analyse manually hypothetical protein that we are interested in (maybe the most expressed ones).
 
-**5. How can you evaluate the quality of the obtained functional annotation?**
+**4. How can you evaluate the quality of the obtained functional annotation?**
 
 Ideally we could compare it to the one of another software in order to cross the results and estimate how reliable they are. Or we could also check the e-value of the proteins that were found, however here in our case it's not as reliable as if we were working on already existing genomes. Proteins or hypothetical proteins might have a low e-value simply because they belong to a genome that is not yet referenced.
 
-**6. How comparable are the results obtained from two different structural annotation softwares?**
+**5. How comparable are the results obtained from two different structural annotation softwares?**
 
 While the usage of two different structural annotation softwares is useful, in our case we couldn't exactly compare them. That's because we are not working on reference genomes and that means we can't use this third source to say one was better than the other.
 
 # Mapping + Post mapping analyses (BWA + Samtools)
 
-**1. What percentage of your reads map back to your contigs? Why do you think that is?**
+**1. What percentage of your reads map back to your contigs?**
 
 | Bin    | SRR4342137 (Oxic) | % mapped | SRR4342139 (Hypoxic) | % mapped |
 | ------ | ----------------- | -------- | -------------------- | -------- |
 | Bin 1  | 6 534             | 0.39 %   | 6 385                | 0.46 %   |
-| Bin 2  | 9 262             | 0.56 %   | 1 732                | 0.12 %   |
-| Bin 3  | 5 015             | 0.30 %   | 9 573                | 0.68 %   |
 | Bin 4  | 10 574            | 0.63 %   | 7 917                | 0.57 %   |
 | Bin 5  | 10 937            | 0.66 %   | 6 433                | 0.46 %   |
-| Bin 6  | 1 565             | 0.09 %   | 95                   | 0.01 %   |
-| Bin 7  | 3 217             | 0.19 %   | 750                  | 0.05 %   |
-| Bin 8  | 10                | 0.00 %   | 55                   | 0.00 %   |
-| Bin 9  | 6 004             | 0.36 %   | 3 106                | 0.22 %   |
-| Bin 10 | 22 376            | 1.34 %   | 16 110               | 1.15 %   |
 | Bin 11 | 18 307            | 1.10 %   | 3 226                | 0.23 %   |
-| Bin 12 | 105 444           | 6.32 %   | 137 624              | 9.28 %   |
-| Bin 13 | 1 273             | 0.08 %   | 1 111                | 0.08 %   |
 | Bin 14 | 12 665            | 0.76 %   | 8 692                | 0.62 %   |
-| Bin 15 | 10 877            | 0.65 %   | 2 218                | 0.16 %   |
-| Bin 16 | 4 641             | 0.28 %   | 2 566                | 0.18 %   |
 | Bin 17 | 57 444            | 3.44 %   | 158 855              | 1.13 %   |
-| Bin 18 | 1 635             | 0.10 %   | 673                  | 0.05 %   |
-| Bin 19 | 8 146             | 0.49 %   | 8 644                | 0.62 %   |
 | Bin 20 | 5 182             | 0.31 %   | 14 258               | 1.02 %   |
-| Bin 21 | 1 165             | 0.07 %   | 954                  | 0.07 %   |
-| Bin 22 | 792               | 0.05 %   | 837                  | 0.06 %   |
 | Bin 23 | 17 395            | 1.04 %   | 5 652                | 0.37 %   |
 | Bin 24 | 662               | 0.04 %   | 2 958                | 0.21 %   |
-| Bin 25 | 250 951           | 15.04 %  | 169 753              | 12.12 %  |
-| Bin 26 | 2 298             | 0.14 %   | 646                  | 0.05 %   |
-| Bin 27 | 7 922             | 0.47 %   | 5 064                | 0.36 %   |
 
 **2. What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?**
 
@@ -400,33 +375,132 @@ Another issue in both prokaryotes and eukaryotes is repeated sequences. Some rea
 
 Eukaryotes have an additional issue that can cause more problems: introns/exons. Since introns are part of the DNA that is not found in mRNA, some reads from mRNA that contain information from 2 exons will likely not be mapped correctly.
 
-**3. What percentage of reads map to genes?**
-
-**4. How many reads do not map to genes? What does that mean? How does that
-relate to the type of sequencing data you are mapping?**
-
-**5. What do you interpret from your read coverage differences across the genome?**
+**3. What do you interpret from your read coverage differences across the genome?**
 
 Differences in coverage across one genome come from the fact that some genes are more expressed than others and therefore have more coverage than the others. When we look at the differences across several genomes it might come from the fact that one organism might be more present than some others.
 
-**6. What is the structure of a SAM file, and how does it relate to a BAM file?**
+**4. What is the structure of a SAM file, and how does it relate to a BAM file?**
+
+From [https://samtools.github.io/hts-specs/SAMv1.pdf](https://samtools.github.io/hts-specs/SAMv1.pdf)
+
+A SAM file is a text file containing information about an alignment.
+
+> Each alignment line has 11 mandatory fields for essential alignment information such as mapping position, and variable number of optional fields for flexible or aligner specific information.
+
+From [https://en.wikipedia.org/wiki/SAM_(file_format)](https://en.wikipedia.org/wiki/SAM_(file_format))
+
+> The binary equivalent of a SAM file is a Binary Alignment Map (BAM) file, which stores the same data in a compressed binary representation.
 
 # Read counting (Htseq)
 
-**1. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
+**Results**
 
 Here is a link for more results on the count distribution: [Results](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/5_read_counting/count_distribution.txt)
 
+* Bin 1
 
-This table counts the number of genes expressed once or more:
+|                            | SRR4342137 (Oxic) | SRR4342139 (Hypoxic) |
+| -------------------------- | - | - |
+| Expressed genes (%)        | 31.6% | 38.4% |
+| Not expressed genes (%)    | 68.4% | 61.6% |
+| Most expressed gene        | hypothetical protein (473)| hypothetical protein (159) |
+| Second most expressed gene | hypothetical protein (184) | hypothetical protein (95) |
+| Third most expressed gene  | Chaperone protein DnaK (67) | Elongation factor 1-alpha (81) |
+
+* Bin 4
+
+|                            | SRR4342137 (Oxic) | SRR4342139 (Hypoxic) |
+| -------------------------- | - | - |
+| Expressed genes (%)        | 24.5% | 39.9% |
+| Not expressed genes (%)    | 75.5% | 60.1% |
+| Most expressed gene        | DNA repair protein RadA (141) | 30S ribosomal protein S19 (105) |
+| Second most expressed gene | 30S ribosomal protein S19 (97) | hypothetical protein (96) |
+| Third most expressed gene  | ypothetical protein (42) | Chaperone protein DnaK (46) |
+
+* Bin 5
+
+|                            | SRR4342137 (Oxic) | SRR4342139 (Hypoxic) |
+| -------------------------- | - | - |
+| Expressed genes (%)        | 8.1% | 22.8% |
+| Not expressed genes (%)    | 91.9% | 77.2% |
+| Most expressed gene        | 60 kDa chaperonin (42) | A-type flagellin (109) |
+| Second most expressed gene | D-alanyl-D-alanine carboxypeptidase DacC (33) | Alpha-keto acid-binding periplasmic protein TakP (63) |
+| Third most expressed gene  | Ribulose bisphosphate carboxylase large chain 1 (9) | 60 kDa chaperonin (50) |
+
+* Bin 11
+
+|                            | SRR4342137 (Oxic) | SRR4342139 (Hypoxic) |
+| -------------------------- | - | - |
+| Expressed genes (%)        | 10.3% | 7.9% |
+| Not expressed genes (%)    | 89.7% | 92.1% |
+| Most expressed gene        | hypothetical protein (255) | hypothetical protein (17) |
+| Second most expressed gene | Elongation factor Tu (10) | 60 kDa chaperonin 1 (15) |
+| Third most expressed gene  | 60 kDa chaperonin 1 (9) | hypothetical protein (11) |
+
+* Bin 14
+
+|                            | SRR4342137 (Oxic) | SRR4342139 (Hypoxic) |
+| -------------------------- | - | - |
+| Expressed genes (%)        | 34.9% | 41.9% |
+| Not expressed genes (%)    | 65.1% | 58.1% |
+| Most expressed gene        | Spore protein SP21 (147) | Chaperone protein DnaK (105) |
+| Second most expressed gene | Chaperone protein DnaK (68) | Spore protein SP21 (75) |
+| Third most expressed gene  | Elongation factor Tu (64) | hypothetical protein (63) |
+
+* Bin 17
+
+|                            | SRR4342137 (Oxic) | SRR4342139 (Hypoxic) |
+| -------------------------- | - | - |
+| Expressed genes (%)        | 26.2% | 10.4% |
+| Not expressed genes (%)    | 73.8% | 89.6% |
+| Most expressed gene        | hypothetical protein (3867) | hypothetical protein (2323) |
+| Second most expressed gene | hypothetical protein (455) | F420H(2)-dependent quinone reductase (215) |
+| Third most expressed gene  | hypothetical protein (53) | hypothetical protein (215) |
+
+* Bin 20
+
+|                            | SRR4342137 (Oxic) | SRR4342139 (Hypoxic) |
+| -------------------------- | - | - |
+| Expressed genes (%)        | 23.6% | 44.0% |
+| Not expressed genes (%)    | 76.4% | 56.0% |
+| Most expressed gene        | hypothetical protein (234) | hypothetical protein (108) |
+| Second most expressed gene | hypothetical protein (64) | hypothetical protein (98) |
+| Third most expressed gene  | Polyamine aminopropyltransferase (29) | hypothetical protein (93) |
+
+* Bin 23
+
+|                            | SRR4342137 (Oxic) | SRR4342139 (Hypoxic) |
+| -------------------------- | - | - |
+| Expressed genes (%)        | 16.2% | 15.5% |
+| Not expressed genes (%)    | 83.8% | 84.5% |
+| Most expressed gene        | hypothetical protein (50) | DNA topoisomerase 1 (89) |
+| Second most expressed gene | Elongation factor Tu (25) | hypothetical protein (87) |
+| Third most expressed gene  | Elongation factor G (14) | Ammonia channel (24) |
+
+* Bin 24
+
+|                            | SRR4342137 (Oxic) | SRR4342139 (Hypoxic) |
+| -------------------------- | - | - |
+| Expressed genes (%)        | 2.9% | 17.5% |
+| Not expressed genes (%)    | 97.1% | 82.5% |
+| Most expressed gene        | putative L-asparaginase periplasmic (93) | 30S ribosomal protein S1 (111) |
+| Second most expressed gene | 30S ribosomal protein S1 (21) | putative L-asparaginase periplasmic (88) |
+| Third most expressed gene  | DNA-directed RNA polymerase subunit beta (4) | hypothetical protein (88) |
+
+**1. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
+
+This table counts the number of genes expressed once or more (more than 1 read mapped to them):
+
 |                      | Expressed Genes | Not Expressed Genes |
 | -------------------- | --------------- | ------------------- |
-| SRR4342137 (Oxic)    | 6917 (22.6%)    | 23447 (77.4%)       |
-| SRR4342139 (Hypoxic) | 7877 (25.9%)    | 22487 (74.1%)       |
+| SRR4342137 (Oxic)    | 3150 (18,0%)    | 14303 (82,0%)       |
+| SRR4342139 (Hypoxic) | 4334 (24,8%)    | 13119 (75,2%)       |
 
-In average, ~25% of the genes are expressed in both Oxic and Hypoxic environment. However it depends on the bin, for example in both environments, the bin 12 genome has ~58% of expressed genes (expressed once or more). It also depends on what we call an expressed gene, where do we draw the line?
+In average, ~20% of the genes are expressed in both Oxic and Hypoxic environment. However it depends on the bin, for example in both environments, the bin 12 genome has ~58% of expressed genes (expressed once or more). It also depends on what we call an expressed gene, where do we draw the line? As we explained previously, some reads can be mapped incorrectly in case of a repeated sequence or even errors because of mismatches, this indicates us that genes with little reads are likely to be erroneous. Furthermore the threshold should not be the same in every bin because as we know some bins are possibly more present than others in the sample. There is also a difference in gene length which also brings a new parameter to take into account.
 
 **2. In the metagenomics project, ​the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
+
+It is mentioned in the paper that they can evaluate the relative expression but they can't do a differential expression analysis because of statistical power. That's because there is a lack of sequencing depth, a recommended minimum of sequencing depth would be around 20-30 million reads per sample ([https://hbctraining.github.io/DGE_workshop/lessons/01_DGE_setup_and_overview.html](https://hbctraining.github.io/DGE_workshop/lessons/01_DGE_setup_and_overview.html)) and we have roughly 2 million reads in both oxic and hypoxic samples. Only from the read counts, we can tell the relative expression of genes.
 
 # Phylogenetic placement (PhyloPhlan)
 
@@ -441,15 +515,10 @@ The taxonomic IDs are more precise than the ones we've found in CheckM, but for 
 | Bin 11 | Planctomycetia | k_Bacteria |
 | Bin 5 | Gammaproteobacteria | c_Gammaproteobacteria |
 | Bin 17 | Acidimicrobium ferrooxidans | k_Bacteria |
-| Bin 9 | Planctomycetia | k_Bacteria |
 | Bin 4 | Bacteroidetes/Chlorobi group | k_Bacteria |
-| Bin 12 | Nitrosopumilus maritimus SCM1 | k_Archaea |
 | Bin 14 | Bacteroidetes/Chlorobi group | k_Bacteria |
 | Bin 20 | Bacteria | k_Bacteria |
-| Bin 3 | Bacteria | k_Bacteria |
 | Bin 24 | Bacteroidetes/Chlorobi group | k_Bacteria |
-| Bin 13 | Acidimicrobium ferrooxidans | k_Bacteria |
-| Bin 27 | Euryarchaeota | k_Archaea |
 | Bin 23 | Actinobacteria | o_Actinomycetales |
 | Bin 1 | Euryarchaeota | p_Euryarcheota |
 
@@ -457,15 +526,11 @@ Where to find the species behind the taxonomic ID: https://img.jgi.doe.gov/cgi-b
 
 Bin 11, 18, 9: Those 3 bins are closest to Pirellulales (Bacteria, PVC group, Planctomycetes, Planctomycetia)
 
-Bin 12: Closest to Nitrosopumilus maritimus SCM1 (t641228499)
-
 Bin 5: This bin seems to be a Gammaproteobacteria closest to Chromatiales and some unclassified Gammaproteobacteria, but is not as close to Methylococcales or Thiotrichales for example
 
 Bin 17, 26, 13, 21: Closest to Acidimicrobium ferrooxidans ICP (t644736322)
 
 Bin 4, 14, 24: Those bins seem to be close to the Bacteroidetes/Chlorobi group and the Candidatus Cloacimonetes
-
-Bin 25: This bin seems to be a Bacteroidete and closer to Cytophagia or Flavobacteria (for example) compared to Bacteroidetes Order II. Incertae sedis
 
 Bin 3, 20, 19, 6: Those bins seem to be coming from a phylum that is not yet existing in the NCBI database, according to our phylogenetic tree, they are closer to phylums like Proteobacteria, Chrysiogenetes or Deferribacteres
 
