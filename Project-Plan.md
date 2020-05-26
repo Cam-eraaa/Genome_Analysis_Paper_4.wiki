@@ -79,11 +79,20 @@ genome_analysis_paper_4
 │   └── 5_read_counting
 │       └── count_distribution.txt
 ├── code
-│   ├── code1.sh
-│   ├── code1.sh
-│   ├── code1.sh
-│   ├── code1.sh
-│   └── code2.sh
+│   ├── 1_0_trimmomatic.sh
+│   ├── 1_1_bis_fastqc.sh
+│   ├── 1_1_fastqc.sh
+│   ├── 1_2_megahit.sh
+│   ├── 2_1_metabah.sh
+│   ├── 2_2_metaquast.sh
+│   ├── 3_1_checkm.sh
+│   ├── 3_2_prokka.sh
+│   ├── 4_BWA.sh
+│   ├── 5_Htseq.sh
+│   ├── 5_bis_expr_count.py
+│   ├── 5_bis_sort_count.sh
+│   └── 6_phylophlan.sh
+├── images
 └── data
     ├── metadata
     ├── raw_data
