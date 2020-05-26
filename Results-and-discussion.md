@@ -538,20 +538,20 @@ Bin 15, 23: Those bins seem to be Actinobacteria, they seem to differ to Propion
 
 # References
 
-[1] http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
+[1] Trimmomatic Manual. http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
 
-[2] https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf
+[2] Pacific Biosciences Hybrid Assembly Practical. https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf
 
-[3] https://pubmed.ncbi.nlm.nih.gov/9588798/
+[3] Noble PA, Citek RW, Ogunseitan OA. Tetranucleotide frequencies in microbial genomes. Electrophoresis. 1998;19(4):528‐535. doi:10.1002/elps.1150190412. https://pubmed.ncbi.nlm.nih.gov/9588798/
 
-[4] https://linsalrob.github.io/ComputationalGenomicsManual/CheckM/
+[4] Computational Genomics Manual. https://linsalrob.github.io/ComputationalGenomicsManual/CheckM/
 
-[5] https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/
+[5] Parks, Donovan H et al. CheckM: assessing the quality of microbial genomes recovered from isolates, single cells, and metagenomes. Genome research vol. 25,7 (2015): 1043-55. doi:10.1101/gr.186072.114. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/
 
-[6] https://samtools.github.io/hts-specs/SAMv1.pdf
+[6] Sequence Alignment/Map Format Specification. https://samtools.github.io/hts-specs/SAMv1.pdf
 
-[7] https://en.wikipedia.org/wiki/SAM_(file_format)
+[7] SAM (file format). https://en.wikipedia.org/wiki/SAM_(file_format)
 
-[8] https://hbctraining.github.io/DGE_workshop/lessons/01_DGE_setup_and_overview.html
+[8] Introduction to DGE. https://hbctraining.github.io/DGE_workshop/lessons/01_DGE_setup_and_overview.html
 
-[9] https://img.jgi.doe.gov/cgi-bin/w/main.cgi
+[9] Integrated Microbial Genomes. https://img.jgi.doe.gov/cgi-bin/w/main.cgi
