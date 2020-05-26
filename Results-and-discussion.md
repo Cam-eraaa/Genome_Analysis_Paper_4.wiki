@@ -15,7 +15,7 @@ Trimming the RNA here is reducing the number of reads, which is reducing the cov
 
 **3. What do the LEADING, TRAILING and SLIDINGWINDOW options do?**
 
-From the Trimmomatic tutorial [1]:
+From the Trimmomatic tutorial [[1]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references):
 
 >LEADING: Cut bases off the start of a read, if below a threshold quality
 
@@ -107,7 +107,7 @@ After running those commands, we obtain a total number of contigs of 334 965 and
 
 **3. What is the difference between a ‘contig’ and a ‘unitig’? What is the difference between a ‘contig’ and a ‘scaffold’?**
 
-According to Pacific Biosciences Hybrid Assembly Practical [2]:
+According to Pacific Biosciences Hybrid Assembly Practical [[2]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references):
 
 >Contig: A maximal set of reads in a layout which in aggregate cover a contiguous interval.
 
@@ -239,7 +239,7 @@ In our case here it is expected to have very few contigs mapping back to the ref
 
 The contig coverage represents the number of overlapping reads for each base in one contig. This is important because the higher the coverage, the higher is the quality of the contig.
 
-The tetranucleotide frequency is the number of times a tetranucleotide (a sequence of 4 base pairs) appears in a read. This is a good feature to use because this frequency is highly conserved [3] and it can indicate that two contigs come from the same organism.
+The tetranucleotide frequency is the number of times a tetranucleotide (a sequence of 4 base pairs) appears in a read. This is a good feature to use because this frequency is highly conserved [[3]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references) and it can indicate that two contigs come from the same organism.
 
 **2. Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?**
 
@@ -285,20 +285,18 @@ Now if we look at the number of contigs larger than 2,5kbp, we get 12 615 contig
 
 **1. How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?**
 
-According to the Computational Genomics Manual [4]:
+According to the Computational Genomics Manual [[4]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references):
 > The completeness is an estimate of the fraction of genes that are expected to be there which were actually found. The contamination is based on identifying the number of single copy genes, that should only be there once.
 
-Here, CheckM estimates the completeness and the contamination of our genomes by "using marker genes that are specific to a genome's inferred lineage within a reference genome tree" [5]
+Here, CheckM estimates the completeness and the contamination of our genomes by "using marker genes that are specific to a genome's inferred lineage within a reference genome tree" [[5]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references)
 
 It doesn't actually reflects the actual completeness and contamination of our genomes because, as mentioned before, CheckM uses reference genomes and here we're handling data that belonging to "microbial dark matter" which is not very well documented.
 
 **2. What is the difference between the estimates of “contamination” and “heterogeneity”?**
 
-From [5]:
+> Genome contamination is estimated from the number of multicopy marker genes identified in each marker set [[5]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references)
 
-> Genome contamination is estimated from the number of multicopy marker genes identified in each marker set
-
->Contamination resulting from multiple strains or closely related species being binned into a single putative genome is identified by examining the AAI between multicopy marker genes. Specifically, a strain heterogeneity index is calculated as the fraction of multicopy gene pairs above a specified AAI threshold
+>Contamination resulting from multiple strains or closely related species being binned into a single putative genome is identified by examining the AAI between multicopy marker genes. Specifically, a strain heterogeneity index is calculated as the fraction of multicopy gene pairs above a specified AAI threshold [[5]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references)
 
 (AAI = amino acid identity)
 
@@ -385,9 +383,9 @@ Differences in coverage across one genome come from the fact that some genes are
 
 A SAM file is a text file containing information about an alignment.
 
-> Each alignment line has 11 mandatory fields for essential alignment information such as mapping position, and variable number of optional fields for flexible or aligner specific information. [6]
+> Each alignment line has 11 mandatory fields for essential alignment information such as mapping position, and variable number of optional fields for flexible or aligner specific information. [[6]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references)
 
-> The binary equivalent of a SAM file is a Binary Alignment Map (BAM) file, which stores the same data in a compressed binary representation. [7]
+> The binary equivalent of a SAM file is a Binary Alignment Map (BAM) file, which stores the same data in a compressed binary representation. [[7]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references)
 
 # Read counting (Htseq)
 
@@ -498,7 +496,7 @@ In average, ~20% of the genes are expressed in both Oxic and Hypoxic environment
 
 **2. In the metagenomics project, ​the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
 
-It is mentioned in the paper that they can evaluate the relative expression but they can't do a differential expression analysis because of statistical power. That's because there is a lack of sequencing depth, a recommended minimum of sequencing depth would be around 20-30 million reads per sample [8] and we have roughly 2 million reads in both oxic and hypoxic samples. Only from the read counts, we can tell the relative expression of genes.
+It is mentioned in the paper that they can evaluate the relative expression but they can't do a differential expression analysis because of statistical power. That's because there is a lack of sequencing depth, a recommended minimum of sequencing depth would be around 20-30 million reads per sample [[8]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references) and we have roughly 2 million reads in both oxic and hypoxic samples. Only from the read counts, we can tell the relative expression of genes.
 
 # Phylogenetic placement (PhyloPhlan)
 
@@ -520,7 +518,7 @@ The taxonomic IDs are more precise than the ones we've found in CheckM, but for 
 | Bin 23 | Actinobacteria | o_Actinomycetales |
 | Bin 1 | Euryarchaeota | p_Euryarcheota |
 
-Where to find the species behind the taxonomic ID on the IMG website [9]
+Where to find the species behind the taxonomic ID on the IMG website [[9]](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/wiki/Results-and-discussion#references)
 
 Bin 11, 18, 9: Those 3 bins are closest to Pirellulales (Bacteria, PVC group, Planctomycetes, Planctomycetia)
 
