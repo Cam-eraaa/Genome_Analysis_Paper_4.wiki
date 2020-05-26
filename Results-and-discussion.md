@@ -181,9 +181,9 @@ cat final.contigs.fa | grep -v ">" | grep -c "[^AGTC]"
 | Oceanibaculum_pacificum | 1 | 65.69 |
 | not_aligned | 178718 | |
 
-![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/2_binning/2_2_assembly_evaluation/summary/PDF/Largest_Alignment.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/2_binning/2_2_assembly_evaluation/summary/Largest_Alignment.png)
 
-![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/2_binning/2_2_assembly_evaluation/summary/PDF/Largest_Contig.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/2_binning/2_2_assembly_evaluation/summary/Largest_Contig.png)
 
 **1. What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**
 
@@ -539,11 +539,19 @@ Bin 15, 23: Those bins seem to be Actinobacteria, they seem to differ to Propion
 # References
 
 [1] http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
+
 [2] https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf
+
 [3] https://pubmed.ncbi.nlm.nih.gov/9588798/
+
 [4] https://linsalrob.github.io/ComputationalGenomicsManual/CheckM/
+
 [5] https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/
+
 [6] https://samtools.github.io/hts-specs/SAMv1.pdf
+
 [7] https://en.wikipedia.org/wiki/SAM_(file_format)
+
 [8] https://hbctraining.github.io/DGE_workshop/lessons/01_DGE_setup_and_overview.html
+
 [9] https://img.jgi.doe.gov/cgi-bin/w/main.cgi
