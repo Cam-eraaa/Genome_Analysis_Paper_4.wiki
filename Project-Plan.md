@@ -63,25 +63,25 @@ In the original study, metagenomic binning recovered 20 genomes from seven uncul
 * ACD39
 
 ## Data organisation
-Working with large sets of data requires good data organisation. Here we will store the metadata in a spreadsheet. Organising the working directory is also an important when working with large sets of data, it includes giving informative names, compressing the files (especially .fastq and .sam) and separating code and data. Here is the way we shall organise our working directory:
+Working with large sets of data requires good data organisation. Here we will store the metadata in a spreadsheet. Organising the working directory is also an important when working with large sets of data, it includes giving informative names, compressing the files (especially .fastq and .sam) and separating code and data. Here is the way this GitHub is organised:
 ```
 genome_analysis_paper_4
 ├── analyses
 │   ├── 1_assembly
-│   │   ├── 1_1_reads_quality_control
-│   │   ├── 1_2_reads_preprocessing
-│   │   └── 1_3_metagenome_assembly
+│   │   └── 1_1_reads_quality_control
+│   │       ├── DNA_trimmed
+│   │       ├── RNA_trimmed
+│   │       └── RNA_untrimmed
 │   ├── 2_binning
-│   │   ├── 2_1_assembly_evaluation
-│   │   └── 2_2_binning
-│   ├── 3_binning_assessment_annotation
-│   │   ├── 3_1_binning_evaluation
-│   │   └── 3_2_functional_annotation
-│   ├── 4_mapping
-│   │   ├── 4_1_mapping
-│   │   └── 4_2_read_counting
-│   └── 5_phylogeny
+│   │   └── 2_2_assembly_evaluation
+│   │       ├── icarus.html
+│   │       └── report.html
+│   └── 5_read_counting
+│       └── count_distribution.txt
 ├── code
+│   ├── code1.sh
+│   ├── code1.sh
+│   ├── code1.sh
 │   ├── code1.sh
 │   └── code2.sh
 └── data
@@ -89,4 +89,3 @@ genome_analysis_paper_4
     ├── raw_data
     └── trimmed_data
 ```
-The names given here are temporary and are susceptible to change as the project goes along. When change will be done, it'll be updated here.
