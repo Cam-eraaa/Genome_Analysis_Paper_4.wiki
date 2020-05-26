@@ -74,6 +74,7 @@ genome_analysis_paper_4
 │   │       └── RNA_untrimmed
 │   ├── 2_binning
 │   │   └── 2_2_assembly_evaluation
+│   │       ├── summary
 │   │       ├── icarus.html
 │   │       └── report.html
 │   └── 5_read_counting
