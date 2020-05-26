@@ -15,6 +15,8 @@ Trimming the RNA here is reducing the number of reads, which is reducing the cov
 
 **3. What do the LEADING, TRAILING and SLIDINGWINDOW options do?**
 
+From the Trimmomatic tutorial [1]:
+
 >LEADING: Cut bases off the start of a read, if below a threshold quality
 
 >TRAILING: Cut bases off the end of a read, if below a threshold quality
@@ -105,7 +107,7 @@ After running those commands, we obtain a total number of contigs of 334 965 and
 
 **3. What is the difference between a ‘contig’ and a ‘unitig’? What is the difference between a ‘contig’ and a ‘scaffold’?**
 
-According to Pacific Biosciences Hybrid Assembly Practical ([https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf](https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf)):
+According to Pacific Biosciences Hybrid Assembly Practical [2]:
 
 >Contig: A maximal set of reads in a layout which in aggregate cover a contiguous interval.
 
@@ -179,9 +181,9 @@ cat final.contigs.fa | grep -v ">" | grep -c "[^AGTC]"
 | Oceanibaculum_pacificum | 1 | 65.69 |
 | not_aligned | 178718 | |
 
-![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/2_2_assembly_evaluation/summary/PDF/Largest_Alignment.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/2_binning/2_2_assembly_evaluation/summary/PDF/Largest_Alignment.png)
 
-![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/2_2_assembly_evaluation/summary/PDF/Largest_Contig.png)
+![](https://github.com/Cam-eraaa/Genome_Analysis_Paper_4/blob/master/analyses/2_binning/2_2_assembly_evaluation/summary/PDF/Largest_Contig.png)
 
 **1. What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**
 
@@ -237,7 +239,7 @@ In our case here it is expected to have very few contigs mapping back to the ref
 
 The contig coverage represents the number of overlapping reads for each base in one contig. This is important because the higher the coverage, the higher is the quality of the contig.
 
-The tetranucleotide frequency is the number of times a tetranucleotide (a sequence of 4 base pairs) appears in a read. This is a good feature to use because this frequency is highly conserved ([https://pubmed.ncbi.nlm.nih.gov/9588798/](https://pubmed.ncbi.nlm.nih.gov/9588798/)) and it can indicate that two contigs come from the same organism.
+The tetranucleotide frequency is the number of times a tetranucleotide (a sequence of 4 base pairs) appears in a read. This is a good feature to use because this frequency is highly conserved [3] and it can indicate that two contigs come from the same organism.
 
 **2. Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?**
 
@@ -283,16 +285,16 @@ Now if we look at the number of contigs larger than 2,5kbp, we get 12 615 contig
 
 **1. How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?**
 
-According to the Computational Genomics Manual ([https://linsalrob.github.io/ComputationalGenomicsManual/CheckM/](https://linsalrob.github.io/ComputationalGenomicsManual/CheckM/)):
+According to the Computational Genomics Manual [4]:
 > The completeness is an estimate of the fraction of genes that are expected to be there which were actually found. The contamination is based on identifying the number of single copy genes, that should only be there once.
 
-Here, CheckM estimates the completeness and the contamination of our genomes by "using marker genes that are specific to a genome's inferred lineage within a reference genome tree". ([https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/))
+Here, CheckM estimates the completeness and the contamination of our genomes by "using marker genes that are specific to a genome's inferred lineage within a reference genome tree" [5]
 
 It doesn't actually reflects the actual completeness and contamination of our genomes because, as mentioned before, CheckM uses reference genomes and here we're handling data that belonging to "microbial dark matter" which is not very well documented.
 
 **2. What is the difference between the estimates of “contamination” and “heterogeneity”?**
 
-From [https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/):
+From [5]:
 
 > Genome contamination is estimated from the number of multicopy marker genes identified in each marker set
 
@@ -381,15 +383,11 @@ Differences in coverage across one genome come from the fact that some genes are
 
 **4. What is the structure of a SAM file, and how does it relate to a BAM file?**
 
-From [https://samtools.github.io/hts-specs/SAMv1.pdf](https://samtools.github.io/hts-specs/SAMv1.pdf)
-
 A SAM file is a text file containing information about an alignment.
 
-> Each alignment line has 11 mandatory fields for essential alignment information such as mapping position, and variable number of optional fields for flexible or aligner specific information.
+> Each alignment line has 11 mandatory fields for essential alignment information such as mapping position, and variable number of optional fields for flexible or aligner specific information. [6]
 
-From [https://en.wikipedia.org/wiki/SAM_(file_format)](https://en.wikipedia.org/wiki/SAM_(file_format))
-
-> The binary equivalent of a SAM file is a Binary Alignment Map (BAM) file, which stores the same data in a compressed binary representation.
+> The binary equivalent of a SAM file is a Binary Alignment Map (BAM) file, which stores the same data in a compressed binary representation. [7]
 
 # Read counting (Htseq)
 
@@ -500,7 +498,7 @@ In average, ~20% of the genes are expressed in both Oxic and Hypoxic environment
 
 **2. In the metagenomics project, ​the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
 
-It is mentioned in the paper that they can evaluate the relative expression but they can't do a differential expression analysis because of statistical power. That's because there is a lack of sequencing depth, a recommended minimum of sequencing depth would be around 20-30 million reads per sample ([https://hbctraining.github.io/DGE_workshop/lessons/01_DGE_setup_and_overview.html](https://hbctraining.github.io/DGE_workshop/lessons/01_DGE_setup_and_overview.html)) and we have roughly 2 million reads in both oxic and hypoxic samples. Only from the read counts, we can tell the relative expression of genes.
+It is mentioned in the paper that they can evaluate the relative expression but they can't do a differential expression analysis because of statistical power. That's because there is a lack of sequencing depth, a recommended minimum of sequencing depth would be around 20-30 million reads per sample [8] and we have roughly 2 million reads in both oxic and hypoxic samples. Only from the read counts, we can tell the relative expression of genes.
 
 # Phylogenetic placement (PhyloPhlan)
 
@@ -522,7 +520,7 @@ The taxonomic IDs are more precise than the ones we've found in CheckM, but for 
 | Bin 23 | Actinobacteria | o_Actinomycetales |
 | Bin 1 | Euryarchaeota | p_Euryarcheota |
 
-Where to find the species behind the taxonomic ID: https://img.jgi.doe.gov/cgi-bin/w/main.cgi
+Where to find the species behind the taxonomic ID on the IMG website [9]
 
 Bin 11, 18, 9: Those 3 bins are closest to Pirellulales (Bacteria, PVC group, Planctomycetes, Planctomycetia)
 
@@ -537,3 +535,15 @@ Bin 3, 20, 19, 6: Those bins seem to be coming from a phylum that is not yet exi
 Bin 27, 1, 8: Those bins seem to be Archaea and probably more precisely Euryarchaeota
 
 Bin 15, 23: Those bins seem to be Actinobacteria, they seem to differ to Propionibacteriales but are closer to other groups like Acidothermales or Glycomycetales
+
+# References
+
+[1] http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
+[2] https://www.nbic.nl/uploads/media/PacBio_Hybrid_Assembly_Practical.pdf
+[3] https://pubmed.ncbi.nlm.nih.gov/9588798/
+[4] https://linsalrob.github.io/ComputationalGenomicsManual/CheckM/
+[5] https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4484387/
+[6] https://samtools.github.io/hts-specs/SAMv1.pdf
+[7] https://en.wikipedia.org/wiki/SAM_(file_format)
+[8] https://hbctraining.github.io/DGE_workshop/lessons/01_DGE_setup_and_overview.html
+[9] https://img.jgi.doe.gov/cgi-bin/w/main.cgi
